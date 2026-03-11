@@ -6,6 +6,7 @@ export const translations = {
     about: { hi: "हमारे बारे में", en: "About Us" },
     work: { hi: "हमारा कार्य", en: "Our Work" },
     goals: { hi: "लक्ष्य", en: "Goals" },
+    team: { hi: "हमारी टीम", en: "Our Team" },
     gallery: { hi: "गैलरी", en: "Gallery" },
     donate: { hi: "दान करें", en: "Donate" },
     contact: { hi: "संपर्क", en: "Contact" },
