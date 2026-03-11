@@ -125,7 +125,7 @@ const Index = () => {
                   <span className="absolute inset-0 bg-primary-foreground/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="font-body text-lg px-10 py-6 rounded-xl border-cream/30 text-cream hover:bg-cream/10 backdrop-blur-sm group">
+              <Button asChild variant="outline" size="lg" className="font-body text-lg px-10 py-6 rounded-xl border-gold/50 text-gold bg-gold/10 hover:bg-gold/20 hover:text-cream backdrop-blur-sm group transition-all duration-300">
                 <Link to="/our-work">
                   {t(translations.home.heroCtaSecondary, lang)}
                   <ArrowRight className="h-5 w-5 ml-2 group-hover:translate-x-2 transition-transform duration-300" />
