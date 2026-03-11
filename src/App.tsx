@@ -13,6 +13,9 @@ import Team from "./pages/Team";
 import Gallery from "./pages/Gallery";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
+import Volunteer from "./pages/Volunteer";
+import SuccessStories from "./pages/SuccessStories";
+import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +37,9 @@ const App = () => (
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/donate" element={<Donate />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/volunteer" element={<Volunteer />} />
+              <Route path="/stories" element={<SuccessStories />} />
+              <Route path="/faq" element={<FAQ />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
