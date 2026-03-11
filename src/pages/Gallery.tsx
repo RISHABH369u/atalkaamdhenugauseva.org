@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Image, Play } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Image, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -18,18 +18,18 @@ import heroBg from "@/assets/hero-bg.jpg";
 const categories = ["all", "rescue", "shelter", "events"] as const;
 
 const photos = [
-  { id: 1, src: rescue1, category: "rescue" as const, alt: "Veterinarian treating cow" },
-  { id: 2, src: shelter1, category: "shelter" as const, alt: "Cows in shelter" },
-  { id: 3, src: event1, category: "events" as const, alt: "Community feeding event" },
-  { id: 4, src: rescue2, category: "rescue" as const, alt: "Night rescue operation" },
-  { id: 5, src: cowPortrait, category: "shelter" as const, alt: "Mother cow with calf" },
-  { id: 6, src: teamWork, category: "events" as const, alt: "Team working together" },
-  { id: 7, src: natureService, category: "events" as const, alt: "Tree planting" },
-  { id: 8, src: heroBg, category: "shelter" as const, alt: "Cows being fed" },
-  { id: 9, src: products, category: "events" as const, alt: "Cow products" },
-  { id: 10, src: shelter2, category: "shelter" as const, alt: "Large shelter view" },
-  { id: 11, src: rescue1, category: "rescue" as const, alt: "Treatment" },
-  { id: 12, src: event1, category: "events" as const, alt: "Event" },
+  { id: 1, src: rescue1, category: "rescue" as const, alt: "Veterinarian treating cow", title: { hi: "पशु चिकित्सक द्वारा उपचार", en: "Veterinary Treatment" }, desc: { hi: "घायल गौमाता का पशु चिकित्सक द्वारा कल्याणपुर गौ हॉस्पिटल में उपचार", en: "Injured cow being treated by veterinarian at Kalyanpur Cow Hospital" } },
+  { id: 2, src: shelter1, category: "shelter" as const, alt: "Cows in shelter", title: { hi: "गौ आश्रम", en: "Cow Shelter" }, desc: { hi: "शहडोल गौ आश्रम में गौवंश की देखभाल", en: "Cattle care at Shahdol Cow Shelter" } },
+  { id: 3, src: event1, category: "events" as const, alt: "Community feeding event", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding" }, desc: { hi: "गौवंश और निराश्रित पशुओं के लिए भंडारे का आयोजन", en: "Feeding event organized for cattle and destitute animals" } },
+  { id: 4, src: rescue2, category: "rescue" as const, alt: "Night rescue operation", title: { hi: "रात्रि रेस्क्यू ऑपरेशन", en: "Night Rescue Operation" }, desc: { hi: "आपातकालीन रात्रि रेस्क्यू — घायल गाय को सुरक्षित स्थान पर लाया गया", en: "Emergency night rescue — injured cow brought to safety" } },
+  { id: 5, src: cowPortrait, category: "shelter" as const, alt: "Mother cow with calf", title: { hi: "माँ और बछड़ा", en: "Mother & Calf" }, desc: { hi: "आश्रम में गौमाता अपने बछड़े के साथ — परिवार की तरह देखभाल", en: "Mother cow with her calf at the shelter — cared for like family" } },
+  { id: 6, src: teamWork, category: "events" as const, alt: "Team working together", title: { hi: "टीम कार्य", en: "Team Work" }, desc: { hi: "स्वयंसेवक मिलकर गौशाला की सफाई और मरम्मत कर रहे हैं", en: "Volunteers working together on shelter cleaning and maintenance" } },
+  { id: 7, src: natureService, category: "events" as const, alt: "Tree planting", title: { hi: "प्रकृति सेवा", en: "Nature Service" }, desc: { hi: "वृक्षारोपण अभियान — प्रकृति और पशुओं दोनों की सेवा", en: "Tree planting drive — serving both nature and animals" } },
+  { id: 8, src: heroBg, category: "shelter" as const, alt: "Cows being fed", title: { hi: "भोजन सेवा", en: "Feeding Service" }, desc: { hi: "गौवंश को ताजा चारा और भोजन दिया जा रहा है", en: "Cattle being served fresh fodder and food" } },
+  { id: 9, src: products, category: "events" as const, alt: "Cow products", title: { hi: "गौ उत्पाद", en: "Cow Products" }, desc: { hi: "शुद्ध गोबर से बने कंडे और जैविक खाद — निशुल्क वितरण", en: "Pure cow dung cakes and organic manure — free distribution" } },
+  { id: 10, src: shelter2, category: "shelter" as const, alt: "Large shelter view", title: { hi: "गौशाला दृश्य", en: "Shelter View" }, desc: { hi: "विस्तृत गौशाला परिसर जहाँ सैकड़ों गौवंश की देखभाल होती है", en: "Expansive shelter campus where hundreds of cattle are cared for" } },
+  { id: 11, src: rescue1, category: "rescue" as const, alt: "Treatment", title: { hi: "आपातकालीन उपचार", en: "Emergency Treatment" }, desc: { hi: "सड़क दुर्घटना में घायल गाय का तत्काल उपचार", en: "Immediate treatment of cow injured in road accident" } },
+  { id: 12, src: event1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
 ];
 
 const videos = [
@@ -47,8 +47,14 @@ const fadeUp = {
 const Gallery = () => {
   const { lang } = useLanguage();
   const [filter, setFilter] = useState<string>("all");
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const filteredPhotos = filter === "all" ? photos : photos.filter((p) => p.category === filter);
+
+  const openLightbox = (idx: number) => setLightbox(idx);
+  const closeLightbox = () => setLightbox(null);
+  const nextPhoto = () => setLightbox((prev) => prev !== null ? (prev + 1) % filteredPhotos.length : null);
+  const prevPhoto = () => setLightbox((prev) => prev !== null ? (prev - 1 + filteredPhotos.length) % filteredPhotos.length : null);
 
   return (
     <div>
@@ -100,7 +106,7 @@ const Gallery = () => {
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {filteredPhotos.map((photo, i) => (
                   <motion.div
                     key={photo.id + filter}
@@ -109,14 +115,22 @@ const Gallery = () => {
                     animate="visible"
                     variants={fadeUp}
                     className="group cursor-pointer"
+                    onClick={() => openLightbox(i)}
                   >
-                    <div className="overflow-hidden rounded-xl aspect-square shadow-md hover:shadow-2xl transition-all duration-500">
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                        loading="lazy"
-                      />
+                    <div className="overflow-hidden rounded-xl shadow-md hover:shadow-2xl transition-all duration-500 relative">
+                      <div className="aspect-square">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                          loading="lazy"
+                        />
+                      </div>
+                      {/* Overlay with description */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4">
+                        <h4 className="font-display font-bold text-cream text-sm md:text-base mb-1">{photo.title[lang]}</h4>
+                        <p className="font-body text-cream/70 text-xs md:text-sm line-clamp-2">{photo.desc[lang]}</p>
+                      </div>
                     </div>
                   </motion.div>
                 ))}
@@ -127,7 +141,7 @@ const Gallery = () => {
               <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                 {videos.map((video, i) => (
                   <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-                    <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
+                    <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
                       <div className="aspect-video">
                         <iframe
                           src={`https://www.youtube.com/embed/${video.id}`}
@@ -149,6 +163,52 @@ const Gallery = () => {
           </Tabs>
         </div>
       </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-earth/95 backdrop-blur-xl flex items-center justify-center p-4"
+            onClick={closeLightbox}
+          >
+            <button onClick={closeLightbox} className="absolute top-6 right-6 text-cream/70 hover:text-cream transition-colors z-10">
+              <X className="h-8 w-8" />
+            </button>
+            <button onClick={(e) => { e.stopPropagation(); prevPhoto(); }} className="absolute left-4 md:left-8 text-cream/50 hover:text-cream transition-colors z-10">
+              <ChevronLeft className="h-10 w-10" />
+            </button>
+            <button onClick={(e) => { e.stopPropagation(); nextPhoto(); }} className="absolute right-4 md:right-8 text-cream/50 hover:text-cream transition-colors z-10">
+              <ChevronRight className="h-10 w-10" />
+            </button>
+            <motion.div
+              key={lightbox}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3 }}
+              className="max-w-4xl w-full"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={filteredPhotos[lightbox].src}
+                alt={filteredPhotos[lightbox].alt}
+                className="w-full max-h-[70vh] object-contain rounded-2xl"
+              />
+              <div className="mt-4 text-center">
+                <h3 className="font-display font-bold text-xl text-cream mb-2">
+                  {filteredPhotos[lightbox].title[lang]}
+                </h3>
+                <p className="font-body text-cream/60 text-sm max-w-xl mx-auto">
+                  {filteredPhotos[lightbox].desc[lang]}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

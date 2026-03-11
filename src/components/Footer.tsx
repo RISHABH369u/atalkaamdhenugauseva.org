@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Phone, MapPin, Heart, ArrowUp } from "lucide-react";
+import { Phone, MapPin, Heart, ArrowUp, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
+import SocialLinks from "./SocialLinks";
 
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
 
@@ -28,11 +29,12 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-            <p className="text-sm opacity-60 font-body leading-relaxed mb-4">
+            <p className="text-sm opacity-60 font-body leading-relaxed mb-5">
               {lang === "hi"
                 ? "2017 से घायल, बीमार और बेसहारा गौवंश की सेवा में समर्पित। 10+ शहरों में कार्यरत।"
                 : "Dedicated to the service of injured, sick and destitute cattle since 2017. Active in 10+ cities."}
             </p>
+            <SocialLinks variant="light" size="sm" />
           </div>
 
           {/* Quick Links */}
@@ -104,12 +106,25 @@ const Footer = () => {
             {t(translations.footer.copyright, lang)}
             <Heart className="h-3 w-3 text-primary fill-primary" />
           </p>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-1 text-xs opacity-40 hover:opacity-80 transition-opacity font-body"
-          >
-            <ArrowUp className="h-3 w-3" /> {lang === "hi" ? "ऊपर जाएं" : "Back to Top"}
-          </button>
+          <div className="flex items-center gap-4">
+            <span className="text-xs opacity-40 font-body flex items-center gap-1">
+              {lang === "hi" ? "डेवलप्ड बाय" : "Developed by"}{" "}
+              <a
+                href="https://www.instagram.com/rishabh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:text-primary transition-colors font-semibold inline-flex items-center gap-1"
+              >
+                Rishabh <Instagram className="h-3 w-3" />
+              </a>
+            </span>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="flex items-center gap-1 text-xs opacity-40 hover:opacity-80 transition-opacity font-body"
+            >
+              <ArrowUp className="h-3 w-3" /> {lang === "hi" ? "ऊपर जाएं" : "Back to Top"}
+            </button>
+          </div>
         </div>
       </div>
     </footer>
