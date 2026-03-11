@@ -36,7 +36,7 @@ const slideIn = {
 
 const scaleIn = {
   hidden: { opacity: 0, scale: 0.8 },
-  visible: (i: number) => ({ opacity: 1, scale: 1, transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" } }),
+  visible: (i: number) => ({ opacity: 1, scale: 1, transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const } }),
 };
 
 const impactStats = [
