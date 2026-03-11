@@ -323,6 +323,21 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Social Media Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <h2 className="text-2xl md:text-4xl font-display font-bold mb-3">
+              {lang === "hi" ? "सोशल मीडिया पर जुड़ें" : "Follow Us on Social Media"}
+            </h2>
+            <p className="font-body text-muted-foreground mb-8">
+              {lang === "hi" ? "हमारे काम की तस्वीरें और अपडेट पाएं" : "Get photos and updates of our work"}
+            </p>
+            <SocialLinks variant="card" size="lg" className="justify-center" />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Impact Gallery Strip */}
       <section className="py-4 bg-earth">
         <div className="flex overflow-hidden">
