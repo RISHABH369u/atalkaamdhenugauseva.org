@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import SocialLinks from "@/components/SocialLinks";
 import rescue2 from "@/assets/rescue-2.jpg";
 
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
@@ -107,10 +108,22 @@ const Contact = () => {
                         <Mail className="h-5 w-5 text-gold" />
                       </div>
                       <div>
-                        <h4 className="font-display font-bold mb-1">{lang === "hi" ? "WhatsApp" : "WhatsApp"}</h4>
+                        <h4 className="font-display font-bold mb-1">WhatsApp</h4>
                         <a href="https://wa.me/919691567542" className="font-body text-primary hover:underline">+91 9691567542</a>
                       </div>
                     </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              {/* Social Media Card */}
+              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}>
+                <Card className="shadow-lg border-none">
+                  <CardContent className="p-6">
+                    <h4 className="font-display font-bold mb-4">
+                      {lang === "hi" ? "सोशल मीडिया" : "Social Media"}
+                    </h4>
+                    <SocialLinks variant="card" size="md" />
                   </CardContent>
                 </Card>
               </motion.div>

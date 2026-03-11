@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Facebook, Instagram, Youtube, Phone } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent } from "@/components/ui/card";
+import SocialLinks from "@/components/SocialLinks";
 import teamWork from "@/assets/team-work.jpg";
 import team1 from "@/assets/team-1.jpg";
 import team2 from "@/assets/team-2.jpg";
@@ -15,6 +16,11 @@ const fadeUp = {
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
 };
 
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: (i: number) => ({ opacity: 1, scale: 1, transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const } }),
+};
+
 const teamMembers = [
   {
     img: team1,
@@ -23,6 +29,11 @@ const teamMembers = [
     desc: {
       hi: "क्रांतिकारी मंगल पांडेय से प्रेरित होकर 2017 में संस्थान की स्थापना की। गौसेवा के प्रति अटूट समर्पण।",
       en: "Inspired by revolutionary Mangal Pandey, founded the organization in 2017. Unwavering dedication to cow service.",
+    },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
     },
   },
   {
@@ -33,6 +44,11 @@ const teamMembers = [
       hi: "10+ वर्षों का अनुभव। हजारों घायल गौवंश का सफल उपचार कर चुके हैं।",
       en: "10+ years of experience. Successfully treated thousands of injured cattle.",
     },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
   },
   {
     img: team3,
@@ -41,6 +57,11 @@ const teamMembers = [
     desc: {
       hi: "24×7 रेस्क्यू ऑपरेशन का नेतृत्व। 2000+ सफल रेस्क्यू ऑपरेशन।",
       en: "Leads 24×7 rescue operations. 2000+ successful rescue operations.",
+    },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
     },
   },
   {
@@ -51,6 +72,11 @@ const teamMembers = [
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
     },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
   },
   {
     img: team5,
@@ -60,6 +86,11 @@ const teamMembers = [
       hi: "आध्यात्मिक मार्गदर्शक। गौसेवा के धार्मिक और सांस्कृतिक महत्व पर जनजागरूकता।",
       en: "Spiritual guide. Public awareness on religious and cultural importance of cow service.",
     },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
   },
   {
     img: team6,
@@ -68,6 +99,11 @@ const teamMembers = [
     desc: {
       hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
       en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
     },
   },
 ];
@@ -108,15 +144,27 @@ const Team = () => {
         <div className="container mx-auto px-4">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {teamMembers.map((member, i) => (
-              <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+              <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={scaleIn}>
                 <Card className="h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 border-none shadow-lg">
                   <div className="relative h-80 overflow-hidden">
                     <img
                       src={member.img}
                       alt={member.name[lang]}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/20 to-transparent" />
+                    {/* Social links overlay */}
+                    <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-500">
+                      <a href={member.socials.facebook} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                        <Facebook className="h-4 w-4" />
+                      </a>
+                      <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                        <Instagram className="h-4 w-4" />
+                      </a>
+                      <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-card/90 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                        <Linkedin className="h-4 w-4" />
+                      </a>
+                    </div>
                     <div className="absolute bottom-0 left-0 right-0 p-6">
                       <h3 className="font-display text-2xl font-bold text-cream mb-1">
                         {member.name[lang]}
@@ -127,14 +175,40 @@ const Team = () => {
                     </div>
                   </div>
                   <CardContent className="p-6">
-                    <p className="text-sm text-muted-foreground font-body leading-relaxed">
+                    <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">
                       {member.desc[lang]}
                     </p>
+                    <div className="flex gap-3 pt-2 border-t border-border">
+                      <a href={member.socials.facebook} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-blue-600 transition-colors">
+                        <Facebook className="h-4 w-4" />
+                      </a>
+                      <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-pink-500 transition-colors">
+                        <Instagram className="h-4 w-4" />
+                      </a>
+                      <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-blue-700 transition-colors">
+                        <Linkedin className="h-4 w-4" />
+                      </a>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Follow Us */}
+      <section className="py-16 bg-muted">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+              {lang === "hi" ? "सोशल मीडिया पर जुड़ें" : "Follow Us on Social Media"}
+            </h2>
+            <p className="font-body text-muted-foreground mb-8">
+              {lang === "hi" ? "हमारे काम की तस्वीरें और वीडियो देखें" : "See photos and videos of our work"}
+            </p>
+            <SocialLinks variant="card" size="lg" className="justify-center" />
+          </motion.div>
         </div>
       </section>
 

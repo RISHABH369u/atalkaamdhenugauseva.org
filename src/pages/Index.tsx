@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Phone, Heart, Shield, Leaf, ArrowRight, MapPin, Users, Calendar, Stethoscope, Quote } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Button } from "@/components/ui/button";
@@ -318,6 +319,21 @@ const Index = () => {
                 </a>
               ))}
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Social Media Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <h2 className="text-2xl md:text-4xl font-display font-bold mb-3">
+              {lang === "hi" ? "सोशल मीडिया पर जुड़ें" : "Follow Us on Social Media"}
+            </h2>
+            <p className="font-body text-muted-foreground mb-8">
+              {lang === "hi" ? "हमारे काम की तस्वीरें और अपडेट पाएं" : "Get photos and updates of our work"}
+            </p>
+            <SocialLinks variant="card" size="lg" className="justify-center" />
           </motion.div>
         </div>
       </section>
