@@ -192,6 +192,36 @@ const Contact = () => {
           </div>
         </div>
       </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-muted">
+        <div className="container mx-auto px-4">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-10">
+            <div className="inline-block px-4 py-1.5 bg-secondary/10 rounded-full text-secondary text-sm font-body font-bold mb-4">
+              <MapPin className="h-4 w-4 inline mr-1" />
+              {lang === "hi" ? "हमारा स्थान" : "OUR LOCATION"}
+            </div>
+            <h2 className="text-3xl md:text-4xl font-display font-bold">
+              {lang === "hi" ? "कल्याणपुर, शहडोल, मध्य प्रदेश" : "Kalyanpur, Shahdol, Madhya Pradesh"}
+            </h2>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
+            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-card">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58684.27841839553!2d81.30000000000001!3d23.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3985f06a11d5dbab%3A0x4e1db7f42b840b79!2sShahdol%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                width="100%"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Atal Kaamdhenu Gauseva Sansthan Location"
+                className="w-full"
+              />
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 };
