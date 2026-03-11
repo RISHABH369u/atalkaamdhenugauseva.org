@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Quote } from "lucide-react";
+import { MapPin, Calendar, Quote, Heart, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Card, CardContent } from "@/components/ui/card";
+import cowPortrait from "@/assets/cow-portrait.jpg";
+import teamWork from "@/assets/team-work.jpg";
+import shelter2 from "@/assets/shelter-2.jpg";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.5 } }),
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }),
 };
 
 const About = () => {
@@ -15,105 +19,170 @@ const About = () => {
   return (
     <div>
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-saffron-light to-background">
-        <div className="container mx-auto px-4">
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={shelter2} alt="About us" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-earth/80" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
-              {t(translations.about.title, lang)}
-            </h1>
-            <div className="w-20 h-1 bg-primary rounded-full" />
+            <div className="max-w-3xl">
+              <div className="inline-block px-4 py-1.5 bg-primary/20 backdrop-blur-sm rounded-full text-gold text-sm font-body font-bold mb-6">
+                {lang === "hi" ? "हमारी कहानी" : "OUR STORY"}
+              </div>
+              <h1 className="text-5xl md:text-7xl font-display font-bold text-cream mb-4">
+                {t(translations.about.title, lang)}
+              </h1>
+              <div className="w-20 h-1 bg-gold rounded-full" />
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">
-              {t(translations.about.introTitle, lang)}
-            </h2>
-            <div className="prose prose-lg max-w-none font-body text-muted-foreground leading-relaxed">
-              {t(translations.about.intro, lang).split("\n\n").map((para, i) => (
-                <p key={i} className="mb-4">{para}</p>
-              ))}
-            </div>
-          </motion.div>
+      {/* Introduction with Image */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-8">
+                {t(translations.about.introTitle, lang)}
+              </h2>
+              <div className="font-body text-lg text-muted-foreground leading-relaxed space-y-5">
+                {t(translations.about.intro, lang).split("\n\n").map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="sticky top-24">
+              <img src={cowPortrait} alt="Mother cow with calf" className="rounded-2xl shadow-2xl w-full" />
+              <div className="mt-6 bg-accent rounded-2xl p-6 text-center">
+                <div className="font-display font-bold text-4xl text-primary">80%</div>
+                <div className="font-body text-sm text-muted-foreground mt-1">
+                  {lang === "hi" ? "पशुधन सड़कों पर बेसहारा है" : "Livestock is destitute on streets"}
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Establishment */}
-      <section className="py-16 bg-muted">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <Card className="border-none shadow-md">
-              <CardContent className="p-8">
-                <div className="flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-lg shrink-0">
-                    <Calendar className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-display font-bold mb-3">
+      <section className="py-20 bg-muted">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+              <img src={heroBg} alt="Gauseva establishment" className="rounded-2xl shadow-xl w-full" />
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
+              <Card className="border-none shadow-xl">
+                <CardContent className="p-8 md:p-10">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="bg-primary p-3 rounded-xl">
+                      <Calendar className="h-7 w-7 text-primary-foreground" />
+                    </div>
+                    <h2 className="text-2xl md:text-3xl font-display font-bold">
                       {t(translations.about.establishTitle, lang)}
                     </h2>
-                    <p className="font-body text-muted-foreground leading-relaxed">
-                      {t(translations.about.establish, lang)}
-                    </p>
-                    <div className="mt-4 inline-block px-4 py-2 bg-primary/10 rounded-full">
-                      <span className="font-body font-semibold text-primary">
-                        {lang === "hi" ? "19 जुलाई 2017" : "July 19, 2017"}
+                  </div>
+                  <p className="font-body text-lg text-muted-foreground leading-relaxed mb-6">
+                    {t(translations.about.establish, lang)}
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <div className="bg-primary/10 px-5 py-2.5 rounded-full">
+                      <span className="font-body font-bold text-primary">
+                        📅 {lang === "hi" ? "19 जुलाई 2017" : "July 19, 2017"}
+                      </span>
+                    </div>
+                    <div className="bg-secondary/10 px-5 py-2.5 rounded-full">
+                      <span className="font-body font-bold text-secondary">
+                        📍 {lang === "hi" ? "कल्याणपुर, शहडोल" : "Kalyanpur, Shahdol"}
                       </span>
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Expansion / Cities */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0} className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
               {t(translations.about.expansionTitle, lang)}
             </h2>
-            <p className="font-body text-muted-foreground leading-relaxed mb-8">
+            <p className="font-body text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               {t(translations.about.expansion, lang)}
             </p>
-            <div className="flex flex-wrap gap-3">
-              {translations.about.cities[lang].map((city, i) => (
-                <motion.div
-                  key={city}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeUp}
-                  className="flex items-center gap-1.5 bg-accent px-4 py-2 rounded-full font-body text-sm font-medium"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-primary" />
-                  {city}
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
+          <div className="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
+            {translations.about.cities[lang].map((city, i) => (
+              <motion.div
+                key={city}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="flex items-center gap-2 bg-card shadow-md border border-border px-6 py-3 rounded-xl font-body font-semibold text-base hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              >
+                <MapPin className="h-4 w-4 text-primary" />
+                {city}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Image */}
+      <section className="py-20 bg-muted">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+              <div className="flex items-center gap-3 mb-6">
+                <Users className="h-8 w-8 text-secondary" />
+                <h2 className="text-2xl md:text-3xl font-display font-bold">
+                  {lang === "hi" ? "हमारा परिवार" : "Our Family"}
+                </h2>
+              </div>
+              <p className="font-body text-lg text-muted-foreground leading-relaxed">
+                {lang === "hi"
+                  ? "संस्थान एक छोटी सी टीम है जो इन प्यारी गौमाता और पशुओं की मदद करना चाहती है। हम में इतना सामर्थ्य नहीं जो सबके कष्ट दूर कर सके, लेकिन हम इतने कमजोर भी नहीं कि किसी के कष्ट को देख उसे अनदेखा कर दें।"
+                  : "The organization is a small team that wants to help these lovely cows and animals. We may not have the power to end everyone's suffering, but we are not so weak that we can ignore someone's pain."}
+              </p>
+            </motion.div>
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
+              <img src={teamWork} alt="Our team" className="rounded-2xl shadow-2xl w-full" />
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Message */}
-      <section className="py-20 bg-foreground text-background">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
+      <section className="relative py-28 overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={cowPortrait} alt="Message background" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-earth/90" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10 max-w-4xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <Quote className="h-10 w-10 mx-auto mb-6 text-primary opacity-60" />
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">
+            <Quote className="h-14 w-14 mx-auto mb-8 text-gold/50" />
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-8 text-gold">
               {t(translations.about.messageTitle, lang)}
             </h2>
-            <div className="font-body text-lg leading-relaxed opacity-80">
+            <div className="font-body text-xl text-cream/80 leading-relaxed space-y-5">
               {t(translations.about.message, lang).split("\n\n").map((para, i) => (
-                <p key={i} className="mb-4">{para}</p>
+                <p key={i}>{para}</p>
               ))}
+            </div>
+            <div className="mt-10 flex items-center justify-center gap-2">
+              <Heart className="h-5 w-5 text-primary fill-primary" />
+              <span className="font-display font-bold text-2xl text-gold">
+                {t(translations.donate.tagline, lang)}
+              </span>
+              <Heart className="h-5 w-5 text-primary fill-primary" />
             </div>
           </motion.div>
         </div>

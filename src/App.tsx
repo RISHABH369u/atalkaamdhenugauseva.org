@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import OurWork from "./pages/OurWork";
 import Goals from "./pages/Goals";
+import Team from "./pages/Team";
 import Gallery from "./pages/Gallery";
 import Donate from "./pages/Donate";
 import Contact from "./pages/Contact";
@@ -29,6 +30,7 @@ const App = () => (
               <Route path="/about" element={<About />} />
               <Route path="/our-work" element={<OurWork />} />
               <Route path="/goals" element={<Goals />} />
+              <Route path="/team" element={<Team />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/donate" element={<Donate />} />
               <Route path="/contact" element={<Contact />} />
