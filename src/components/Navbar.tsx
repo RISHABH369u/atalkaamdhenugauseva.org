@@ -13,6 +13,8 @@ const navItems = [
   { key: "goals" as const, path: "/goals" },
   { key: "team" as const, path: "/team" },
   { key: "gallery" as const, path: "/gallery" },
+  { key: "stories" as const, path: "/stories" },
+  { key: "volunteer" as const, path: "/volunteer" },
   { key: "donate" as const, path: "/donate" },
   { key: "contact" as const, path: "/contact" },
 ];

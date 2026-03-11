@@ -50,6 +50,9 @@ const Footer = () => {
                 { to: "/goals", label: translations.nav.goals },
                 { to: "/team", label: translations.nav.team },
                 { to: "/gallery", label: translations.nav.gallery },
+                { to: "/stories", label: translations.nav.stories },
+                { to: "/volunteer", label: translations.nav.volunteer },
+                { to: "/faq", label: translations.nav.faq },
                 { to: "/donate", label: translations.nav.donate },
                 { to: "/contact", label: translations.nav.contact },
               ].map((link) => (
