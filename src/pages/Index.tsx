@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Phone, Heart, Shield, Leaf, ArrowRight, MapPin, Users, Calendar, Stethoscope, Quote } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Button } from "@/components/ui/button";
