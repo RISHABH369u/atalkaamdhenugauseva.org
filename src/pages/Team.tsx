@@ -1,0 +1,168 @@
+import { motion } from "framer-motion";
+import { Facebook, Instagram, Youtube, Phone } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { Card, CardContent } from "@/components/ui/card";
+import teamWork from "@/assets/team-work.jpg";
+import team1 from "@/assets/team-1.jpg";
+import team2 from "@/assets/team-2.jpg";
+import team3 from "@/assets/team-3.jpg";
+import team4 from "@/assets/team-4.jpg";
+import team5 from "@/assets/team-5.jpg";
+import team6 from "@/assets/team-6.jpg";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
+};
+
+const teamMembers = [
+  {
+    img: team1,
+    name: { hi: "राहुल शर्मा", en: "Rahul Sharma" },
+    role: { hi: "संस्थापक एवं अध्यक्ष", en: "Founder & President" },
+    desc: {
+      hi: "क्रांतिकारी मंगल पांडेय से प्रेरित होकर 2017 में संस्थान की स्थापना की। गौसेवा के प्रति अटूट समर्पण।",
+      en: "Inspired by revolutionary Mangal Pandey, founded the organization in 2017. Unwavering dedication to cow service.",
+    },
+  },
+  {
+    img: team2,
+    name: { hi: "डॉ. विकास पटेल", en: "Dr. Vikas Patel" },
+    role: { hi: "मुख्य पशु चिकित्सक", en: "Chief Veterinarian" },
+    desc: {
+      hi: "10+ वर्षों का अनुभव। हजारों घायल गौवंश का सफल उपचार कर चुके हैं।",
+      en: "10+ years of experience. Successfully treated thousands of injured cattle.",
+    },
+  },
+  {
+    img: team3,
+    name: { hi: "अमित कुशवाहा", en: "Amit Kushwaha" },
+    role: { hi: "रेस्क्यू टीम प्रमुख", en: "Rescue Team Head" },
+    desc: {
+      hi: "24×7 रेस्क्यू ऑपरेशन का नेतृत्व। 2000+ सफल रेस्क्यू ऑपरेशन।",
+      en: "Leads 24×7 rescue operations. 2000+ successful rescue operations.",
+    },
+  },
+  {
+    img: team4,
+    name: { hi: "मनोज तिवारी", en: "Manoj Tiwari" },
+    role: { hi: "सामाजिक कार्य प्रमुख", en: "Social Work Head" },
+    desc: {
+      hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
+      en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
+    },
+  },
+  {
+    img: team5,
+    name: { hi: "पंडित रामेश्वर दास", en: "Pandit Rameshwar Das" },
+    role: { hi: "सलाहकार", en: "Advisor" },
+    desc: {
+      hi: "आध्यात्मिक मार्गदर्शक। गौसेवा के धार्मिक और सांस्कृतिक महत्व पर जनजागरूकता।",
+      en: "Spiritual guide. Public awareness on religious and cultural importance of cow service.",
+    },
+  },
+  {
+    img: team6,
+    name: { hi: "सूरज यादव", en: "Suraj Yadav" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+  },
+];
+
+const Team = () => {
+  const { lang } = useLanguage();
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={teamWork} alt="Our Team" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-earth/80" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <div className="max-w-3xl">
+              <div className="inline-block px-4 py-1.5 bg-gold/20 backdrop-blur-sm rounded-full text-gold text-sm font-body font-bold mb-6">
+                {lang === "hi" ? "हमारे योद्धा" : "OUR WARRIORS"}
+              </div>
+              <h1 className="text-5xl md:text-7xl font-display font-bold text-cream mb-4">
+                {lang === "hi" ? "हमारी टीम" : "Our Team"}
+              </h1>
+              <div className="w-20 h-1 bg-gold rounded-full mb-6" />
+              <p className="text-xl text-cream/70 font-body max-w-2xl">
+                {lang === "hi"
+                  ? "वो समर्पित लोग जो दिन-रात गौमाता की सेवा में लगे रहते हैं"
+                  : "The dedicated people who work day and night in service of cows"}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Team Grid */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {teamMembers.map((member, i) => (
+              <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+                <Card className="h-full overflow-hidden group hover:shadow-2xl transition-all duration-500 border-none shadow-lg">
+                  <div className="relative h-80 overflow-hidden">
+                    <img
+                      src={member.img}
+                      alt={member.name[lang]}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="font-display text-2xl font-bold text-cream mb-1">
+                        {member.name[lang]}
+                      </h3>
+                      <span className="inline-block bg-primary px-3 py-1 rounded-full text-xs font-body font-bold text-primary-foreground">
+                        {member.role[lang]}
+                      </span>
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <p className="text-sm text-muted-foreground font-body leading-relaxed">
+                      {member.desc[lang]}
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Join Us CTA */}
+      <section className="py-20 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
+              {lang === "hi" ? "हमारी टीम से जुड़ें" : "Join Our Team"}
+            </h2>
+            <p className="text-lg opacity-80 font-body max-w-2xl mx-auto mb-8">
+              {lang === "hi"
+                ? "अगर आप भी गौसेवा में अपना योगदान देना चाहते हैं, तो आज ही हमसे संपर्क करें"
+                : "If you also want to contribute to cow service, contact us today"}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="tel:9691567542" className="inline-flex items-center gap-2 bg-primary-foreground/15 hover:bg-primary-foreground/25 border border-primary-foreground/20 px-8 py-4 rounded-xl font-body font-bold text-lg transition-all hover:scale-105">
+                <Phone className="h-5 w-5" /> 9691567542
+              </a>
+              <a href="https://wa.me/919691567542" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary/90 px-8 py-4 rounded-xl font-body font-bold text-lg transition-all hover:scale-105">
+                WhatsApp
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Team;
