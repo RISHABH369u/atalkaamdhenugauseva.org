@@ -16,7 +16,7 @@ import teamWork from "@/assets/team-work.jpg";
 import natureService from "@/assets/nature-service.jpg";
 import recovery1 from "@/assets/recovery-1.jpg";
 import donateBg from "@/assets/donate-bg.jpg";
-import recovery2 from "@/assets/Recovery-2.jpg";
+import recovery2 from "@/assets/recovery-2.jpg";
 import team from "@/assets/team.jpg";
 import recovery3 from "@/assets/recovery-3.jpg";
 import moneyaward1 from "@/assets/moneyaward-1.jpg";
@@ -25,6 +25,7 @@ import radimun1 from "@/assets/radiumbelt-1.jpg";
 import award1 from "@/assets/award-1.jpg";
 import cattle1 from "@/assets/cattle-1.jpg";
 import { useRef } from "react";
+import recovery4 from "@/assets/frutparty-1.jpg";
 
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
 
