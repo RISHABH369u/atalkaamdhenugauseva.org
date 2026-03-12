@@ -31,14 +31,37 @@ const benefits = [
   { hi: "आध्यात्मिक विकास", en: "Spiritual growth" },
 ];
 
+const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/volunteer-form";
+
 const Volunteer = () => {
   const { lang } = useLanguage();
   const [form, setForm] = useState({ name: "", phone: "", city: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast.success(lang === "hi" ? "आवेदन भेज दिया गया! हम जल्द संपर्क करेंगे 🙏" : "Application submitted! We'll contact you soon 🙏");
-    setForm({ name: "", phone: "", city: "", message: "" });
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+
+    try {
+      const response = await fetch(PAGECLIP_ENDPOINT, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      toast.success(lang === "hi" ? "आवेदन भेज दिया गया! हम जल्द संपर्क करेंगे 🙏" : "Application submitted! We'll contact you soon 🙏");
+      setForm({ name: "", phone: "", city: "", message: "" });
+      formElement.reset();
+    } catch {
+      toast.error(
+        lang === "hi"
+          ? "आवेदन भेजने में समस्या हुई, कृपया पुनः प्रयास करें।"
+          : "There was a problem submitting your application. Please try again.",
+      );
+    }
   };
 
   return (
@@ -137,10 +160,11 @@ const Volunteer = () => {
                   </h2>
                 </div>
                 <form onSubmit={handleSubmit} className="space-y-5 font-body">
-                  <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "आपका नाम" : "Your Name"} />
-                  <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "मोबाइल नंबर" : "Phone Number"} />
-                  <Input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "शहर" : "City"} />
-                  <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="rounded-xl" placeholder={lang === "hi" ? "आप कैसे मदद करना चाहते हैं?" : "How would you like to help?"} />
+                  <input type="hidden" name="sourcePage" value="volunteer" />
+                  <Input name="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "आपका नाम" : "Your Name"} />
+                  <Input name="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "मोबाइल नंबर" : "Phone Number"} />
+                  <Input name="city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} required className="h-12 rounded-xl" placeholder={lang === "hi" ? "शहर" : "City"} />
+                  <Textarea name="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="rounded-xl" placeholder={lang === "hi" ? "आप कैसे मदद करना चाहते हैं?" : "How would you like to help?"} />
                   <Button type="submit" size="lg" className="w-full font-body font-bold text-lg rounded-xl py-6 hover:scale-[1.02] transition-transform">
                     <Send className="h-5 w-5 mr-2" />
                     {lang === "hi" ? "आवेदन भेजें" : "Submit Application"}

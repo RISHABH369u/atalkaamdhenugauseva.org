@@ -18,14 +18,37 @@ const fadeUp = {
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }),
 };
 
+const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/contact-form";
+
 const Contact = () => {
   const { lang } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast.success(lang === "hi" ? "संदेश भेज दिया गया! 🙏" : "Message sent successfully! 🙏");
-    setForm({ name: "", email: "", message: "" });
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+
+    try {
+      const response = await fetch(PAGECLIP_ENDPOINT, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      toast.success(lang === "hi" ? "संदेश भेज दिया गया! 🙏" : "Message sent successfully! 🙏");
+      setForm({ name: "", email: "", message: "" });
+      formElement.reset();
+    } catch {
+      toast.error(
+        lang === "hi"
+          ? "संदेश भेजने में समस्या हुई, कृपया पुनः प्रयास करें।"
+          : "There was a problem sending your message. Please try again.",
+      );
+    }
   };
 
   return (
@@ -143,11 +166,13 @@ const Contact = () => {
                 </CardHeader>
                 <CardContent className="p-8 pt-4">
                   <form onSubmit={handleSubmit} className="space-y-5 font-body">
+                    <input type="hidden" name="sourcePage" value="contact" />
                     <div>
                       <label className="text-sm font-semibold mb-2 block">
                         {t(translations.contact.formName, lang)} *
                       </label>
                       <Input
+                        name="name"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         required
@@ -160,6 +185,7 @@ const Contact = () => {
                         {t(translations.contact.formEmail, lang)} *
                       </label>
                       <Input
+                        name="email"
                         type="email"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -173,6 +199,7 @@ const Contact = () => {
                         {t(translations.contact.formMessage, lang)} *
                       </label>
                       <Textarea
+                        name="message"
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         rows={6}
