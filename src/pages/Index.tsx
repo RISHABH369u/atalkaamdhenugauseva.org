@@ -16,7 +16,7 @@ import teamWork from "@/assets/team-work.jpg";
 import natureService from "@/assets/nature-service.jpg";
 import recovery1 from "@/assets/recovery-1.jpg";
 import donateBg from "@/assets/donate-bg.jpg";
-import recovery2 from "@/assets/recovery-2.jpg";
+import recovery2 from "@/assets/Recovery-2.jpg";
 import team from "@/assets/team.jpg";
 import recovery3 from "@/assets/recovery-3.jpg";
 import moneyaward1 from "@/assets/moneyaward-1.jpg";

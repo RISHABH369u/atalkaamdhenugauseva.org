@@ -20,6 +20,7 @@ import cowPortrait from "@/assets/cow-portrait.jpg";
 import teamWork from "@/assets/team-work.jpg";
 import shelter4 from "@/assets/shelter-4.jpg";
 
+
 const serviceIcons = [
   Droplets, Snowflake, Recycle, ShieldAlert, Phone, Home, Leaf, Heart,
   UtensilsCrossed, Package, Dog, Siren, SignpostBig, Disc, Users,
