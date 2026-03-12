@@ -3,6 +3,7 @@ import { Phone, MapPin, Heart, ArrowUp, Instagram } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import SocialLinks from "./SocialLinks";
+import logo from "@/assets/logo.jpg";
 
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
 
@@ -17,9 +18,12 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-lg">
-                अ
-              </div>
+            
+  <img 
+  src={logo} 
+  alt="Atal Kaamdhenu Logo" 
+  className="w-12 h-12 rounded-full object-cover" 
+/>
               <div>
                 <div className="font-display font-bold text-lg text-gold">
                   {lang === "hi" ? "अटल कामधेनु" : "Atal Kaamdhenu"}

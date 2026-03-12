@@ -14,16 +14,25 @@ import cowPortrait from "@/assets/cow-portrait.jpg";
 import shelter2 from "@/assets/shelter-2.jpg";
 import teamWork from "@/assets/team-work.jpg";
 import natureService from "@/assets/nature-service.jpg";
+import recovery1 from "@/assets/recovery-1.jpg";
 import donateBg from "@/assets/donate-bg.jpg";
+import recovery2 from "@/assets/recovery-2.jpg";
+import team from "@/assets/team.jpg";
+import recovery3 from "@/assets/recovery-3.jpg";
+import moneyaward1 from "@/assets/moneyaward-1.jpg";
+import moneyaward2 from "@/assets/moneyaward-2.jpg";
+import radimun1 from "@/assets/radiumbelt-1.jpg";
+import award1 from "@/assets/award-1.jpg";
+import cattle1 from "@/assets/cattle-1.jpg";
 import { useRef } from "react";
 
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
 
 const stats = [
-  { target: 4000, suffix: "+", key: "statsRescues" as const, icon: Shield },
+  { target: 5000, suffix: "+", key: "statsRescues" as const, icon: Shield },
   { target: 10, suffix: "+", key: "statsCities" as const, icon: MapPin },
-  { target: 7, suffix: "+", key: "statsYears" as const, icon: Calendar },
-  { target: 350, suffix: "+", key: "statsNaad" as const, icon: Users },
+  { target: 9, suffix: "+", key: "statsYears" as const, icon: Calendar },
+  { target: 550, suffix: "+", key: "statsNaad" as const, icon: Users },
 ];
 
 const fadeUp = {
@@ -162,7 +171,7 @@ const Index = () => {
             <div key={j} className="flex gap-8 items-center">
               {[
                 lang === "hi" ? "🐄 24×7 हेल्पलाइन: 9691567542" : "🐄 24×7 Helpline: 9691567542",
-                lang === "hi" ? "🏥 4000+ गौवंश रेस्क्यू" : "🏥 4000+ Cattle Rescued",
+                lang === "hi" ? "🏥 5000+ गौवंश रेस्क्यू" : "🏥 5000+ Cattle Rescued",
                 lang === "hi" ? "📍 10+ शहरों में सेवा" : "📍 Active in 10+ Cities",
                 lang === "hi" ? "💚 2017 से कार्यरत" : "💚 Active Since 2017",
                 lang === "hi" ? "🙏 जय गौमाता" : "🙏 Jai Gaumata",
@@ -231,7 +240,7 @@ const Index = () => {
                   transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
                   className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground rounded-2xl p-5 shadow-xl"
                 >
-                  <div className="font-display font-bold text-3xl"><AnimatedCounter target={7} suffix="+" /></div>
+                  <div className="font-display font-bold text-3xl"><AnimatedCounter target={9} suffix="+" /></div>
                   <div className="font-body text-xs opacity-80">{lang === "hi" ? "वर्षों से" : "Years"}</div>
                 </motion.div>
               </div>
@@ -389,9 +398,9 @@ const Index = () => {
           </motion.div>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
-              { img: rescue1, title: { hi: "लक्ष्मी — सड़क दुर्घटना से बचाव", en: "Lakshmi — Road Accident Rescue" }, result: { hi: "पूर्ण स्वस्थ ✅", en: "Fully Recovered ✅" } },
-              { img: shelter1, title: { hi: "गोपी — पॉलिथीन से बचाव", en: "Gopi — Polythene Rescue" }, result: { hi: "पूर्ण स्वस्थ ✅", en: "Fully Recovered ✅" } },
-              { img: cowPortrait, title: { hi: "नंदिनी — जलने से बचाव", en: "Nandini — Burn Rescue" }, result: { hi: "उपचार सफल ✅", en: "Treatment Successful ✅" } },
+              { img: recovery1, title: { hi: "लक्ष्मी — सड़क दुर्घटना से बचाव", en: "Lakshmi — Road Accident Rescue" }, result: { hi: "पूर्ण स्वस्थ ✅", en: "Fully Recovered ✅" } },
+              { img: recovery2, title: { hi: "गोपी — पॉलिथीन से बचाव", en: "Gopi — Polythene Rescue" }, result: { hi: "पूर्ण स्वस्थ ✅", en: "Fully Recovered ✅" } },
+              { img: recovery3, title: { hi: "नंदिनी — सड़क दुर्घटना से बचाव", en: "Nandini — Road Accident Rescue" }, result: { hi: "उपचार सफल ✅", en: "Treatment Successful ✅" } },
             ].map((story, i) => (
               <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
                 <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-none h-full">
@@ -452,7 +461,7 @@ const Index = () => {
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={slideInRight}>
               <motion.img
-                src={teamWork}
+                src={team}
                 alt="Team working together"
                 className="rounded-2xl shadow-2xl w-full"
                 whileHover={{ scale: 1.03 }}
@@ -524,7 +533,7 @@ const Index = () => {
         >
           {[...Array(2)].map((_, j) => (
             <div key={j} className="flex">
-              {[rescue1, shelter1, cowPortrait, teamWork, natureService, shelter2].map((img, i) => (
+              {[rescue1, shelter1, moneyaward1, cowPortrait, teamWork, moneyaward2, radimun1, award1, cattle1, natureService, shelter2].map((img, i) => (
                 <div key={`${j}-${i}`} className="flex-shrink-0 w-64 h-40 mx-1 overflow-hidden rounded-lg opacity-70 hover:opacity-100 transition-opacity">
                   <img src={img} alt={`Impact ${i + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>

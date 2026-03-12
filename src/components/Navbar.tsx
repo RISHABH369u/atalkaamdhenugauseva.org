@@ -5,6 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.jpg";
 
 const navItems = [
   { key: "home" as const, path: "/" },
@@ -46,9 +47,11 @@ const Navbar = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16 lg:h-18">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-sm">
-                अ
-              </div>
+              <img 
+  src={logo}
+  alt="Atal Kaamdhenu Logo" 
+  className="w-10 h-10 rounded-full object-cover" 
+/>
               <div className="hidden sm:block">
                 <div className="text-base font-display font-bold text-foreground leading-tight">
                   {lang === "hi" ? "अटल कामधेनु" : "Atal Kaamdhenu"}

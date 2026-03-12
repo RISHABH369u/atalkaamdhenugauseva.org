@@ -7,6 +7,7 @@ import cowPortrait from "@/assets/cow-portrait.jpg";
 import teamWork from "@/assets/team-work.jpg";
 import shelter2 from "@/assets/shelter-2.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
+import rescueteam401 from "@/assets/rescueteam401.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -154,7 +155,7 @@ const About = () => {
               </p>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
-              <img src={teamWork} alt="Our team" className="rounded-2xl shadow-2xl w-full" />
+              <img src={rescueteam401} alt="Our team" className="rounded-2xl shadow-2xl w-full" />
             </motion.div>
           </div>
         </div>

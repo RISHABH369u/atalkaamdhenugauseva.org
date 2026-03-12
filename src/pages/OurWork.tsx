@@ -14,10 +14,11 @@ import rescue1 from "@/assets/rescue-1.jpg";
 import rescue2 from "@/assets/rescue-2.jpg";
 import shelter1 from "@/assets/shelter-1.jpg";
 import shelter2 from "@/assets/shelter-2.jpg";
-import event1 from "@/assets/event-1.jpg";
+import frutparty1 from "@/assets/frutparty-1.jpg";
 import natureService from "@/assets/nature-service.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
 import teamWork from "@/assets/team-work.jpg";
+import shelter4 from "@/assets/shelter-4.jpg";
 
 const serviceIcons = [
   Droplets, Snowflake, Recycle, ShieldAlert, Phone, Home, Leaf, Heart,
@@ -59,8 +60,8 @@ const scaleIn = {
 };
 
 const impactStats = [
-  { value: 4000, label: { hi: "गौवंश रेस्क्यू", en: "Cattle Rescued" }, icon: Heart },
-  { value: 350, label: { hi: "नाद लगवाई", en: "Water Troughs" }, icon: Droplets },
+  { value: 5000, label: { hi: "गौवंश रेस्क्यू", en: "Cattle Rescued" }, icon: Heart },
+  { value: 550, label: { hi: "नाद लगवाई", en: "Water Troughs" }, icon: Droplets },
   { value: 10, label: { hi: "शहरों में सेवा", en: "Cities Served" }, icon: Target },
   { value: 200, label: { hi: "गौवंश आश्रम में", en: "Cattle in Shelter" }, icon: Home },
 ];
@@ -68,7 +69,7 @@ const impactStats = [
 const achievements = [
   { year: "2017", title: { hi: "संस्थान की स्थापना", en: "Organization Founded" }, desc: { hi: "19 जुलाई 2017 को कल्याणपुर, शहडोल में स्थापना", en: "Founded on July 19, 2017 in Kalyanpur, Shahdol" }, icon: Flag },
   { year: "2018", title: { hi: "पहला गौ आश्रम", en: "First Cow Shelter" }, desc: { hi: "कल्याणपुर में पहले गौ आश्रम की शुरुआत, 50+ गौवंश की क्षमता", en: "First cow shelter started in Kalyanpur with 50+ cattle capacity" }, icon: Home },
-  { year: "2019", title: { hi: "350+ नाद अभियान", en: "350+ Trough Campaign" }, desc: { hi: "हर घर नाद सेवा के तहत 350+ पानी की नाद स्थापित", en: "350+ water troughs installed under Har Ghar Naad Sewa campaign" }, icon: Droplets },
+  { year: "2019", title: { hi: "550+ नाद अभियान", en: "550+ Trough Campaign" }, desc: { hi: "हर घर नाद सेवा के तहत 550+ पानी की नाद स्थापित", en: "550+ water troughs installed under Har Ghar Naad Sewa campaign" }, icon: Droplets },
   { year: "2020", title: { hi: "COVID में भी सेवा जारी", en: "Service During COVID" }, desc: { hi: "लॉकडाउन में भी एक दिन नहीं रुके, 200+ रेस्क्यू", en: "Did not stop for a single day during lockdown, 200+ rescues" }, icon: ShieldAlert },
   { year: "2021", title: { hi: "10+ शहरों में विस्तार", en: "Expanded to 10+ Cities" }, desc: { hi: "रीवा, सतना, सीहोर, इंदौर समेत 10+ शहरों में सेवा", en: "Service expanded to 10+ cities including Rewa, Satna, Sehore, Indore" }, icon: Target },
   { year: "2022", title: { hi: "1500 गौवंश रेस्क्यू", en: "1500 Cattle Barrage Rescue" }, desc: { hi: "बकिया बैराज में 1500 गौवंश का ऐतिहासिक रेस्क्यू", en: "Historic rescue of 1500 cattle at Bakiya Barrage" }, icon: Star },
@@ -135,7 +136,7 @@ const OurWork = () => {
             {[
               { img: rescue1, label: { hi: "रेस्क्यू ऑपरेशन", en: "Rescue Operation" } },
               { img: shelter1, label: { hi: "गौ आश्रम", en: "Cow Shelter" } },
-              { img: event1, label: { hi: "सामुदायिक कार्यक्रम", en: "Community Events" } },
+              { img: frutparty1, label: { hi: "सामुदायिक कार्यक्रम", en: "Community Events" } },
               { img: natureService, label: { hi: "प्रकृति सेवा", en: "Nature Service" } },
             ].map((item, i) => (
               <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative group overflow-hidden rounded-xl">
@@ -318,7 +319,7 @@ const OurWork = () => {
               </h2>
               <p className="font-body text-lg text-cream/70 leading-relaxed mb-8">
                 {lang === "hi"
-                  ? "हमने अब तक 4000+ गौवंश को बचाया है। हर रेस्क्यू एक कहानी है — दर्द से राहत की, अंधेरे से उजाले की। बिना किसी सरकारी मदद के, केवल जनता के सहयोग से ये सब संभव हुआ है।"
+                  ? "हमने अब तक 5000+ गौवंश को बचाया है। हर रेस्क्यू एक कहानी है — दर्द से राहत की, अंधेरे से उजाले की। बिना किसी सरकारी मदद के, केवल जनता के सहयोग से ये सब संभव हुआ है।"
                   : "We have rescued 4000+ cattle so far. Every rescue is a story — from pain to relief, from darkness to light. All of this has been possible without government help, solely through public support."}
               </p>
               <div className="flex gap-4">
@@ -339,7 +340,7 @@ const OurWork = () => {
               <div className="grid grid-cols-2 gap-4">
                 <motion.img whileHover={{ scale: 1.05 }} src={rescue1} alt="Before" className="rounded-2xl shadow-xl w-full h-48 object-cover" />
                 <motion.img whileHover={{ scale: 1.05 }} src={shelter1} alt="After" className="rounded-2xl shadow-xl w-full h-48 object-cover" />
-                <motion.img whileHover={{ scale: 1.05 }} src={shelter2} alt="Shelter" className="rounded-2xl shadow-xl w-full h-48 object-cover col-span-2" />
+                <motion.img whileHover={{ scale: 1.05 }} src={shelter4} alt="Shelter" className="rounded-2xl shadow-xl w-full h-48 object-cover col-span-2" />
               </div>
             </motion.div>
           </div>
