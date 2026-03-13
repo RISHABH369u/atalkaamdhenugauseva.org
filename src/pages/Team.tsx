@@ -24,16 +24,16 @@ const scaleIn = {
 const teamMembers = [
   {
     img: team1,
-    name: { hi: "राहुल शर्मा", en: "Rahul Sharma" },
+    name: { hi: "गौरव राल्हि मिश्रा", en: "Gaurav Ralhi Mishra" },
     role: { hi: "संस्थापक एवं अध्यक्ष", en: "Founder & President" },
     desc: {
       hi: "क्रांतिकारी मंगल पांडेय से प्रेरित होकर 2017 में संस्थान की स्थापना की। गौसेवा के प्रति अटूट समर्पण।",
       en: "Inspired by revolutionary Mangal Pandey, founded the organization in 2017. Unwavering dedication to cow service.",
     },
     socials: {
-      facebook: "https://facebook.com",
-      instagram: "https://instagram.com",
-      linkedin: "https://linkedin.com",
+      facebook: "https://www.facebook.com/profile.php?id=100089381596121&ref=NONE_ig_profile_ac",
+      instagram: "https://www.instagram.com/gauravralhimishra",
+      linkedin: "https://www.linkedin.com/in/gaurav-ralhi-mishra-9aab3220b",
     },
   },
   {
