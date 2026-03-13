@@ -4,23 +4,25 @@ import { Image, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import rescue1 from "@/assets/rescue-1.jpg";
-import rescue2 from "@/assets/rescue-2.jpg";
+import rescue1 from "@/assets/cowtreatment.jpg";
+import rescue2 from "@/assets/nightrescue.jpg";
+import rescue3 from "@/assets/rescue-1.jpg";
 import shelter1 from "@/assets/shelter-1.jpg";
-import shelter2 from "@/assets/shelter-2.jpg";
-import cowPortrait from "@/assets/cow-portrait.jpg";
-import teamWork from "@/assets/team-work.jpg";
+import shelter2 from "@/assets/shelter-3.jpg";
+import cowPortrait from "@/assets/cattlewithmother.jpg";
+import teamWork from "@/assets/recovery-2.jpg";
 import natureService from "@/assets/nature-service.jpg";
-import event1 from "@/assets/event-1.jpg";
+import event1 from "@/assets/yatra-1.jpg";
+import event2 from "@/assets/frutparty-1.jpg";
 import products from "@/assets/products.jpg";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/feedingcow.jpg";
 
 const categories = ["all", "rescue", "shelter", "events"] as const;
 
 const photos = [
-  { id: 1, src: rescue1, category: "rescue" as const, alt: "Veterinarian treating cow", title: { hi: "पशु चिकित्सक द्वारा उपचार", en: "Veterinary Treatment" }, desc: { hi: "घायल गौमाता का पशु चिकित्सक द्वारा कल्याणपुर गौ हॉस्पिटल में उपचार", en: "Injured cow being treated by veterinarian at Kalyanpur Cow Hospital" } },
+  { id: 1, src: rescue3, category: "rescue" as const, alt: "Veterinarian treating cow", title: { hi: "पशु चिकित्सक द्वारा उपचार", en: "Veterinary Treatment" }, desc: { hi: "घायल पिल्ले का पशु चिकित्सक द्वारा कल्याणपुर गौ हॉस्पिटल में उपचार", en: "Injured puppy being treated by veterinarian at Kalyanpur Cow Hospital" } },
   { id: 2, src: shelter1, category: "shelter" as const, alt: "Cows in shelter", title: { hi: "गौ आश्रम", en: "Cow Shelter" }, desc: { hi: "शहडोल गौ आश्रम में गौवंश की देखभाल", en: "Cattle care at Shahdol Cow Shelter" } },
-  { id: 3, src: event1, category: "events" as const, alt: "Community feeding event", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding" }, desc: { hi: "गौवंश और निराश्रित पशुओं के लिए भंडारे का आयोजन", en: "Feeding event organized for cattle and destitute animals" } },
+  { id: 3, src: event2, category: "events" as const, alt: "Community feeding event", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding" }, desc: { hi: "गौवंश और निराश्रित पशुओं के लिए भंडारे का आयोजन", en: "Feeding event organized for cattle and destitute animals" } },
   { id: 4, src: rescue2, category: "rescue" as const, alt: "Night rescue operation", title: { hi: "रात्रि रेस्क्यू ऑपरेशन", en: "Night Rescue Operation" }, desc: { hi: "आपातकालीन रात्रि रेस्क्यू — घायल गाय को सुरक्षित स्थान पर लाया गया", en: "Emergency night rescue — injured cow brought to safety" } },
   { id: 5, src: cowPortrait, category: "shelter" as const, alt: "Mother cow with calf", title: { hi: "माँ और बछड़ा", en: "Mother & Calf" }, desc: { hi: "आश्रम में गौमाता अपने बछड़े के साथ — परिवार की तरह देखभाल", en: "Mother cow with her calf at the shelter — cared for like family" } },
   { id: 6, src: teamWork, category: "events" as const, alt: "Team working together", title: { hi: "टीम कार्य", en: "Team Work" }, desc: { hi: "स्वयंसेवक मिलकर गौशाला की सफाई और मरम्मत कर रहे हैं", en: "Volunteers working together on shelter cleaning and maintenance" } },

@@ -5,9 +5,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import rescue1 from "@/assets/rescue-1.jpg";
+import rescue1 from "@/assets/cow-2.jpg";
 import rescue2 from "@/assets/rescue-2.jpg";
-import shelter1 from "@/assets/shelter-1.jpg";
+import shelter1 from "@/assets/recovery-2.jpg";
 import shelter2 from "@/assets/shelter-2.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
 

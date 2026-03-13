@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import donateBg from "@/assets/donate-bg.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
+import upiQR from "@/assets/qr-code.png";
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -100,12 +102,14 @@ const Donate = () => {
                 </CardHeader>
                 <CardContent className="p-8 font-body text-center">
                   <div className="bg-muted rounded-2xl p-8">
-                    <div className="w-52 h-52 mx-auto bg-card border-2 border-dashed border-border rounded-2xl flex items-center justify-center mb-6">
-                      <div className="text-center">
-                        <CreditCard className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
-                        <span className="text-xs text-muted-foreground font-body">QR Code</span>
-                      </div>
-                    </div>
+                    <div className="w-52 h-52 mx-auto mb-6">
+  <img
+    src={upiQR}
+    alt="UPI QR Code"
+    className="w-full h-full object-contain rounded-2xl border"
+  />
+</div>
+
                     <p className="text-sm text-muted-foreground mb-3">Google Pay / PhonePe / Paytm</p>
                     <div className="flex items-center justify-center gap-2">
                       <p className="text-3xl font-bold font-mono text-primary">9340503534</p>

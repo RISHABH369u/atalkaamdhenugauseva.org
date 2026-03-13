@@ -28,7 +28,7 @@ const serviceIcons = [
 const incidentIcons = [AlertTriangle, Ship, Lock, Lightbulb];
 
 const serviceDetails: { hi: string; en: string }[] = [
-  { hi: "शहडोल, सिंगरौली, धनपुरी, उमरिया सहित 10+ शहरों में घरों के बाहर पानी की नाद रखवाकर गर्मियों में गौवंश को पेयजल की व्यवस्था। अब तक 350+ नाद स्थापित।", en: "Water troughs placed outside homes in 10+ cities including Shahdol, Singrauli, Dhanpuri, Umaria. Over 350+ troughs installed to provide drinking water to cattle during summers." },
+  { hi: "शहडोल, सिंगरौली, धनपुरी, उमरिया सहित 10+ शहरों में घरों के बाहर पानी की नाद रखवाकर गर्मियों में गौवंश को पेयजल की व्यवस्था। अब तक 550+ नाद स्थापित।", en: "Water troughs placed outside homes in 10+ cities including Shahdol, Singrauli, Dhanpuri, Umaria. Over 550+ troughs installed to provide drinking water to cattle during summers." },
   { hi: "भीषण ठंड में गौवंशों को गर्म रखने के लिए जगह-जगह पैरा (भूसा) का वितरण। रात में तापमान 5°C से नीचे जाने पर विशेष अभियान।", en: "Distribution of straw at various locations to keep cattle warm during severe cold. Special campaigns when night temperature drops below 5°C." },
   { hi: "प्लास्टिक पॉलिथीन की सफाई अभियान और दोना-पत्तल (पत्तों से बने बर्तन) की प्रथा को पुनर्जीवित करने का प्रयास। स्कूलों और कॉलेजों में जागरूकता कार्यक्रम।", en: "Plastic polythene cleaning drives and efforts to revive dona-pattal (leaf plate) tradition. Awareness programs in schools and colleges." },
   { hi: "COVID-19 लॉकडाउन के दौरान भी एक दिन भी रेस्क्यू सेवा नहीं रुकी। 200+ गौवंश का रेस्क्यू लॉकडाउन अवधि में किया गया।", en: "Rescue service did not stop even for a single day during COVID-19 lockdown. 200+ cattle rescued during the lockdown period." },
@@ -137,7 +137,7 @@ const OurWork = () => {
             {[
               { img: rescue1, label: { hi: "रेस्क्यू ऑपरेशन", en: "Rescue Operation" } },
               { img: shelter1, label: { hi: "गौ आश्रम", en: "Cow Shelter" } },
-              { img: frutparty1, label: { hi: "सामुदायिक कार्यक्रम", en: "Community Events" } },
+              { img: frutparty1, label: { hi: "गायों के लिए भंडारा", en: "Feast for cows" } },
               { img: natureService, label: { hi: "प्रकृति सेवा", en: "Nature Service" } },
             ].map((item, i) => (
               <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative group overflow-hidden rounded-xl">

@@ -31,7 +31,9 @@ const benefits = [
   { hi: "आध्यात्मिक विकास", en: "Spiritual growth" },
 ];
 
-const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/volunteer-form";
+const PAGECLIP_ENDPOINT =
+  "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/volunteer-form";
+
 
 const Volunteer = () => {
   const { lang } = useLanguage();
