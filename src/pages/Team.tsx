@@ -4,12 +4,16 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent } from "@/components/ui/card";
 import SocialLinks from "@/components/SocialLinks";
 import teamWork from "@/assets/team-work.jpg";
-import team1 from "@/assets/team-1.jpg";
-import team2 from "@/assets/team-2.jpg";
-import team3 from "@/assets/team-3.jpg";
-import team4 from "@/assets/team-4.jpg";
-import team5 from "@/assets/team-5.jpg";
-import team6 from "@/assets/team-6.jpg";
+import team1 from "@/assets/gaurav-1.jpg";
+import team2 from "@/assets/Cofounder.jpg";
+import team3 from "@/assets/rescuer-1.jpg";
+import team4 from "@/assets/mypic.jpg";
+import team7 from  "@/assets/hearrescuer.jpg"
+import team6 from "@/assets/team-1.jpg";
+import team8 from "@/assets/team-2.jpg";
+import team5 from "@/assets/team-3.jpg";
+import team9 from "@/assets/team-4.jpg";
+import team10 from "@/assets/team-5.jpg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -24,7 +28,7 @@ const scaleIn = {
 const teamMembers = [
   {
     img: team1,
-    name: { hi: "गौरव राल्हि मिश्रा", en: "Gaurav Ralhi Mishra" },
+    name: { hi: "गौरव राल्ही मिश्रा", en: "Gaurav Ralhi Mishra" },
     role: { hi: "संस्थापक एवं अध्यक्ष", en: "Founder & President" },
     desc: {
       hi: "क्रांतिकारी मंगल पांडेय से प्रेरित होकर 2017 में संस्थान की स्थापना की। गौसेवा के प्रति अटूट समर्पण।",
@@ -38,8 +42,8 @@ const teamMembers = [
   },
   {
     img: team2,
-    name: { hi: "डॉ. विकास पटेल", en: "Dr. Vikas Patel" },
-    role: { hi: "मुख्य पशु चिकित्सक", en: "Chief Veterinarian" },
+    name: { hi: "प्रभाकर मिश्रा", en: "Prabhakar Mishra" },
+    role: { hi: "सहसंस्थापक एवं कोषाध्यक्ष", en: "Co-founder and Treasurer" },
     desc: {
       hi: "10+ वर्षों का अनुभव। हजारों घायल गौवंश का सफल उपचार कर चुके हैं।",
       en: "10+ years of experience. Successfully treated thousands of injured cattle.",
@@ -52,8 +56,8 @@ const teamMembers = [
   },
   {
     img: team3,
-    name: { hi: "अमित कुशवाहा", en: "Amit Kushwaha" },
-    role: { hi: "रेस्क्यू टीम प्रमुख", en: "Rescue Team Head" },
+    name: { hi: "प्रकाश सेन", en: "Prakash Sen" },
+    role: { hi: "रेसकुएर", en: "Rescuer" },
     desc: {
       hi: "24×7 रेस्क्यू ऑपरेशन का नेतृत्व। 2000+ सफल रेस्क्यू ऑपरेशन।",
       en: "Leads 24×7 rescue operations. 2000+ successful rescue operations.",
@@ -65,9 +69,9 @@ const teamMembers = [
     },
   },
   {
-    img: team4,
-    name: { hi: "मनोज तिवारी", en: "Manoj Tiwari" },
-    role: { hi: "सामाजिक कार्य प्रमुख", en: "Social Work Head" },
+    img: team7,
+    name: { hi: "सार्थक मिश्रा", en: "Sarthak Mishra" },
+    role: { hi: "रेस्क्यू टीम प्रमुख", en: "Rescue Team Head" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
@@ -79,9 +83,50 @@ const teamMembers = [
     },
   },
   {
+    img: team4,
+    name: { hi: "ऋषभ बर्मन", en: "Rishabh Barman" },
+    role: { hi: "वेबसाइट डेवलपर और प्रबंधक", en: "Website Developer and Manager" },
+    desc: {
+      hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
+      en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
+    },
+    socials: {
+      instagram: "https://instagram.com/d.rishabh64",
+      linkedin: "https://www.linkedin.com/in/rishabh-barman-7aa397302/",
+    },
+  },
+  {
+    img: team8,
+    name: { hi: "विवेक तिवारी सिधी", en: "Vivek Tiwari sidhi" },
+    role: { hi: "रेसकुएर", en: "Rescuer" },
+    desc: {
+      hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
+      en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
+    },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+  {
+    img: team6,
+    name: { hi: "सागर गुप्ता", en: "Sagar Gupta" },
+    role: { hi: "रेसकुएर", en: "Rescuer" },
+    desc: {
+      hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
+      en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
+    },
+    socials: {
+     facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+  {
     img: team5,
-    name: { hi: "पंडित रामेश्वर दास", en: "Pandit Rameshwar Das" },
-    role: { hi: "सलाहकार", en: "Advisor" },
+    name: { hi: "गौ राम दुबे", en: "Gau Ram Dubey" },
+    role: { hi: "रेसकुएर", en: "Rescuer" },
     desc: {
       hi: "आध्यात्मिक मार्गदर्शक। गौसेवा के धार्मिक और सांस्कृतिक महत्व पर जनजागरूकता।",
       en: "Spiritual guide. Public awareness on religious and cultural importance of cow service.",
@@ -93,8 +138,22 @@ const teamMembers = [
     },
   },
   {
-    img: team6,
-    name: { hi: "सूरज यादव", en: "Suraj Yadav" },
+    img: team9,
+    name: { hi: "संस्कार द्विवेदी", en: "Sanskar Dwivedi" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+  {
+    img: team10,
+    name: { hi: "शिवम त्रिपाठी", en: "Shivam Tripathi" },
     role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
     desc: {
       hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
