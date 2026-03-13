@@ -1,10 +1,10 @@
 import { Facebook, Instagram, Youtube, Twitter } from "lucide-react";
 
 export const ngoSocials = [
-  { icon: Instagram, label: "Instagram", url: "https://www.instagram.com/atalkaamdhenu", color: "hover:text-pink-500" },
-  { icon: Facebook, label: "Facebook", url: "https://www.facebook.com/atalkaamdhenu", color: "hover:text-blue-600" },
+  { icon: Instagram, label: "Instagram", url: "https://www.instagram.com/atalkamdhenusdl", color: "hover:text-pink-500" },
+  { icon: Facebook, label: "Facebook", url: "https://www.facebook.com/atalkamdhenusdl", color: "hover:text-blue-600" },
   { icon: Twitter, label: "X (Twitter)", url: "https://x.com/atalkaamdhenu", color: "hover:text-foreground" },
-  { icon: Youtube, label: "YouTube", url: "https://www.youtube.com/@atalkaamdhenu", color: "hover:text-red-600" },
+  { icon: Youtube, label: "YouTube", url: "https://www.youtube.com/@Atalkaamdhenugausevasansthan", color: "hover:text-red-600" },
 ];
 
 interface SocialLinksProps {

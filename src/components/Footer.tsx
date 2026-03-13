@@ -18,12 +18,12 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
+
+             <img 
+               src={logo} 
+               alt="Atal Kaamdhenu Logo" 
+               className="w-12 h-12 rounded-full object-cover" />
             
-  <img 
-  src={logo} 
-  alt="Atal Kaamdhenu Logo" 
-  className="w-12 h-12 rounded-full object-cover" 
-/>
               <div>
                 <div className="font-display font-bold text-lg text-gold">
                   {lang === "hi" ? "अटल कामधेनु" : "Atal Kaamdhenu"}
@@ -117,7 +117,7 @@ const Footer = () => {
             <span className="text-xs opacity-40 font-body flex items-center gap-1">
               {lang === "hi" ? "डेवलप्ड बाय" : "Developed by"}{" "}
               <a
-                href="https://www.instagram.com/rishabh"
+                href="https://www.instagram.com/d.rishabh64"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gold hover:text-primary transition-colors font-semibold inline-flex items-center gap-1"
