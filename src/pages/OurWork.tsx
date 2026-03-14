@@ -61,7 +61,7 @@ const scaleIn = {
 };
 
 const impactStats = [
-  { value: 5000, label: { hi: "गौवंश रेस्क्यू", en: "Cattle Rescued" }, icon: Heart },
+  { value: 25000, label: { hi: "गौवंश रेस्क्यू", en: "Cattle Rescued" }, icon: Heart },
   { value: 550, label: { hi: "नाद लगवाई", en: "Water Troughs" }, icon: Droplets },
   { value: 10, label: { hi: "शहरों में सेवा", en: "Cities Served" }, icon: Target },
   { value: 200, label: { hi: "गौवंश आश्रम में", en: "Cattle in Shelter" }, icon: Home },
@@ -73,9 +73,11 @@ const achievements = [
   { year: "2019", title: { hi: "550+ नाद अभियान", en: "550+ Trough Campaign" }, desc: { hi: "हर घर नाद सेवा के तहत 550+ पानी की नाद स्थापित", en: "550+ water troughs installed under Har Ghar Naad Sewa campaign" }, icon: Droplets },
   { year: "2020", title: { hi: "COVID में भी सेवा जारी", en: "Service During COVID" }, desc: { hi: "लॉकडाउन में भी एक दिन नहीं रुके, 200+ रेस्क्यू", en: "Did not stop for a single day during lockdown, 200+ rescues" }, icon: ShieldAlert },
   { year: "2021", title: { hi: "10+ शहरों में विस्तार", en: "Expanded to 10+ Cities" }, desc: { hi: "रीवा, सतना, सीहोर, इंदौर समेत 10+ शहरों में सेवा", en: "Service expanded to 10+ cities including Rewa, Satna, Sehore, Indore" }, icon: Target },
-  { year: "2022", title: { hi: "1500 गौवंश रेस्क्यू", en: "1500 Cattle Barrage Rescue" }, desc: { hi: "बकिया बैराज में 1500 गौवंश का ऐतिहासिक रेस्क्यू", en: "Historic rescue of 1500 cattle at Bakiya Barrage" }, icon: Star },
+  { year: "2022", title: { hi: "3000 गौवंश रेस्क्यू", en: "3000 Cattle Barrage Rescue" }, desc: { hi: "बकिया बैराज में 3000 गौवंश का ऐतिहासिक रेस्क्यू", en: "Historic rescue of 3000 cattle at Bakiya Barrage" }, icon: Star },
   { year: "2023", title: { hi: "गौ हॉस्पिटल अपग्रेड", en: "Hospital Upgrade" }, desc: { hi: "कल्याणपुर गौ हॉस्पिटल को 200+ क्षमता तक उन्नत किया", en: "Kalyanpur Cow Hospital upgraded to 200+ capacity" }, icon: Award },
   { year: "2024", title: { hi: "4000+ रेस्क्यू मील का पत्थर", en: "4000+ Rescue Milestone" }, desc: { hi: "4000+ गौवंश रेस्क्यू का ऐतिहासिक मील का पत्थर", en: "Historic milestone of 4000+ cattle rescues" }, icon: CheckCircle },
+  { year: "2025", title: { hi: "डिजिटल उपस्थिति", en: "Digital Presence" }, desc: { hi: "संस्थान की आधिकारिक वेबसाइट और सोशल मीडिया पर 30,000+ फॉलोअर्स", en: "Official website launched and 30,000+ followers on social media" }, icon: TrendingUp },
+  { year: "2026", title: { hi: "25,000+ जानवर रेस्क्यू", en: "25,000+ Animals Rescued" }, desc: { hi: "25,000+ जानवर रेस्क्यू का ऐतिहासिक मील का पत्थर — सेवा जारी है!", en: "Historic milestone of 25,000+ Animals rescues — service continues!" }, icon: Star },
 ];
 
 const OurWork = () => {
@@ -320,7 +322,7 @@ const OurWork = () => {
               </h2>
               <p className="font-body text-lg text-cream/70 leading-relaxed mb-8">
                 {lang === "hi"
-                  ? "हमने अब तक 5000+ गौवंश को बचाया है। हर रेस्क्यू एक कहानी है — दर्द से राहत की, अंधेरे से उजाले की। बिना किसी सरकारी मदद के, केवल जनता के सहयोग से ये सब संभव हुआ है।"
+                  ? "हमने अब तक 25000+ गौवंश को बचाया है। हर रेस्क्यू एक कहानी है — दर्द से राहत की, अंधेरे से उजाले की। बिना किसी सरकारी मदद के, केवल जनता के सहयोग से ये सब संभव हुआ है।"
                   : "We have rescued 4000+ cattle so far. Every rescue is a story — from pain to relief, from darkness to light. All of this has been possible without government help, solely through public support."}
               </p>
               <div className="flex gap-4">

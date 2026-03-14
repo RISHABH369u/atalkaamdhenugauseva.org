@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import rescue1 from "@/assets/cow-2.jpg";
-import rescue2 from "@/assets/rescue-2.jpg";
+import rescue2 from "@/assets/bakiya-bairaj.jpg";
 import shelter1 from "@/assets/recovery-2.jpg";
 import shelter2 from "@/assets/shelter-2.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
@@ -41,12 +41,12 @@ const stories = [
   },
   {
     img: rescue2,
-    title: { hi: "1500 गौवंश — बकिया बैराज रेस्क्यू", en: "1500 Cattle — Bakiya Barrage Rescue" },
+    title: { hi: "3000 गौवंश — बकिया बैराज रेस्क्यू", en: "1500 Cattle — Bakiya Barrage Rescue" },
     location: { hi: "सतना-रीवा बॉर्डर", en: "Satna-Rewa Border" },
     date: { hi: "अगस्त 2022", en: "August 2022" },
     desc: {
-      hi: "सतना-रीवा बॉर्डर पर करीब 1500 गौवंश को सूखी नहर में धकेल दिया गया था। बिना भोजन और पानी के गौवंश तड़प रहे थे। संस्थान ने पुलिस प्रशासन के सहयोग से 3 दिनों में सभी गौवंश को सुरक्षित बाहर निकाला।",
-      en: "About 1500 cattle were pushed into a dry canal at the Satna-Rewa border. They were suffering without food and water. The organization, with police support, rescued all cattle safely over 3 days.",
+      hi: "सतना-रीवा बॉर्डर पर बने नहर में 3 वर्षों में। करीब 2500  से 3000 गौवंशो को  क्रूरता पूर्ण  ढकेला गया। बिना भोजन और पानी के गौवंश तड़प रहे थे। जिसे अटल कामधेनु गौसेवा संस्थान द्वारा स्थानीय। प्रशासन और स्थानीय गौ सेवकों की मदद से रेस्क्यू किया गया।",
+      en: "Over the past three years, approximately 2,500 to 3,000 cows were brutally pushed into a canal on the Satna-Rewa border. They were suffering without food and water. They were rescued by the Atal Kamdhenu Gauseva Sansthan with the help of the local administration and local cow protectors.",
     },
     result: { hi: "सभी 1500 सुरक्षित ✅", en: "All 1500 Safe ✅" },
   },

@@ -30,7 +30,7 @@ import recovery4 from "@/assets/frutparty-1.jpg";
 const helplines = ["9691567542", "7974306575", "9755387773", "7489604719", "7879178262"];
 
 const stats = [
-  { target: 5000, suffix: "+", key: "statsRescues" as const, icon: Shield },
+  { target: 25000, suffix: "+", key: "statsRescues" as const, icon: Shield },
   { target: 10, suffix: "+", key: "statsCities" as const, icon: MapPin },
   { target: 9, suffix: "+", key: "statsYears" as const, icon: Calendar },
   { target: 550, suffix: "+", key: "statsNaad" as const, icon: Users },
@@ -172,7 +172,7 @@ const Index = () => {
             <div key={j} className="flex gap-8 items-center">
               {[
                 lang === "hi" ? "🐄 24×7 हेल्पलाइन: 9691567542" : "🐄 24×7 Helpline: 9691567542",
-                lang === "hi" ? "🏥 5000+ गौवंश रेस्क्यू" : "🏥 5000+ Cattle Rescued",
+                lang === "hi" ? "🏥 25000+ गौवंश रेस्क्यू" : "🏥 25000+ Cattle Rescued",
                 lang === "hi" ? "📍 10+ शहरों में सेवा" : "📍 Active in 10+ Cities",
                 lang === "hi" ? "💚 2017 से कार्यरत" : "💚 Active Since 2017",
                 lang === "hi" ? "🙏 जय गौमाता" : "🙏 Jai Gaumata",
