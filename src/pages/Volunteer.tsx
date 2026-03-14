@@ -32,7 +32,7 @@ const benefits = [
 ];
 
 const PAGECLIP_ENDPOINT =
-  "https://send.pageclip.co/lIDN4Qh6pwvVjl1G65spINhgmNXcYYhc/volunteer-form";
+  "https://send.pageclip.co/lIDN4Qh6pwvVjl1G65spINhgmNXcYYhc";
 
 
 const Volunteer = () => {
@@ -40,31 +40,35 @@ const Volunteer = () => {
   const [form, setForm] = useState({ name: "", phone: "", city: "", message: "" });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formElement = e.currentTarget;
-    const formData = new FormData(formElement);
+  e.preventDefault();
 
-    try {
-      const response = await fetch(PAGECLIP_ENDPOINT, {
-        method: "POST",
-        body: formData,
-      });
+  const data = new URLSearchParams();
+  data.append("name", form.name);
+  data.append("phone", form.phone);
+  data.append("city", form.city);
+  data.append("message", form.message);
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
-      }
+  try {
+    const response = await fetch(PAGECLIP_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: data.toString(),
+    });
 
-      toast.success(lang === "hi" ? "आवेदन भेज दिया गया! हम जल्द संपर्क करेंगे 🙏" : "Application submitted! We'll contact you soon 🙏");
-      setForm({ name: "", phone: "", city: "", message: "" });
-      formElement.reset();
-    } catch {
-      toast.error(
-        lang === "hi"
-          ? "आवेदन भेजने में समस्या हुई, कृपया पुनः प्रयास करें।"
-          : "There was a problem submitting your application. Please try again.",
-      );
-    }
-  };
+    if (!response.ok) throw new Error("Failed");
+
+    toast.success(lang === "hi"
+      ? "आवेदन भेज दिया गया! हम जल्द संपर्क करेंगे 🙏"
+      : "Application submitted! We'll contact you soon 🙏");
+    setForm({ name: "", phone: "", city: "", message: "" });
+  } catch {
+    toast.error(lang === "hi"
+      ? "समस्या हुई, पुनः प्रयास करें।"
+      : "Something went wrong, please try again.");
+  }
+};
 
   return (
     <div>
