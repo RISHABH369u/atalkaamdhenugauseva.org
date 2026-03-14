@@ -238,7 +238,7 @@ const Contact = () => {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
             <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-card">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58684.27841839553!2d81.30000000000001!3d23.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3985f06a11d5dbab%3A0x4e1db7f42b840b79!2sShahdol%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1599.2665925310357!2d81.34073367448127!3d23.296380688234336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3986fbadf69a4901%3A0x268223072ea47aed!2z4KSF4KSf4KSyIOCkleCkvuCkruCkp-Clh-CkqOClgSDgpJfgpYwg4KS44KWH4KS14KS-IOCkuOCkguCkuOCljeCkpeCkvuCkqA!5e1!3m2!1sen!2sin!4v1773491846233!5m2!1sen!2sin" 
                 width="100%"
                 height="450"
                 style={{ border: 0 }}
