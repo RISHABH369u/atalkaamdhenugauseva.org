@@ -32,7 +32,7 @@ const benefits = [
 ];
 
 const PAGECLIP_ENDPOINT =
-  "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/volunteer-form";
+  "https://send.pageclip.co/lIDN4Qh6pwvVjl1G65spINhgmNXcYYhc/volunteer-form";
 
 
 const Volunteer = () => {

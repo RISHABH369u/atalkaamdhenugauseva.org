@@ -108,7 +108,7 @@ Jai Gau Mata. 🙏`,
   {
     img: team3,
     name: { hi: "प्रकाश सेन", en: "Prakash Sen" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "24×7 रेस्क्यू ऑपरेशन का नेतृत्व। 2000+ सफल रेस्क्यू ऑपरेशन।",
       en: "Leads 24×7 rescue operations. 2000+ successful rescue operations.",
@@ -152,7 +152,7 @@ Jai Gau Mata. 🙏`,
   {
     img: team13,
     name: { hi: "उत्कर्ष सिंह गहरवार (सिंगरौली)", en: "Utkarsh Singh Gharwar (Singarauli)" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
@@ -167,7 +167,7 @@ Jai Gau Mata. 🙏`,
   {
     img: team8,
     name: { hi: "विवेक तिवारी (सिधी)", en: "Vivek Tiwari (Sidhi)" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
@@ -182,7 +182,7 @@ Jai Gau Mata. 🙏`,
   {
     img: team6,
     name: { hi: "सागर गुप्ता", en: "Sagar Gupta" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
@@ -198,7 +198,7 @@ Jai Gau Mata. 🙏`,
  {
     img: team12,
     name: { hi: "प्रियांश मिश्रा", en: "Priyansh Mishra" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
       en: "Leads community awareness campaigns, gaushala improvement and administrative work.",
@@ -213,7 +213,7 @@ Jai Gau Mata. 🙏`,
   {
     img: team5,
     name: { hi: "गौ राम दुबे", en: "Gau Ram Dubey" },
-    role: { hi: "रेसकुएर", en: "Rescuer" },
+    role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "आध्यात्मिक मार्गदर्शक। गौसेवा के धार्मिक और सांस्कृतिक महत्व पर जनजागरूकता।",
       en: "Spiritual guide. Public awareness on religious and cultural importance of cow service.",
