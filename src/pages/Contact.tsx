@@ -18,38 +18,41 @@ const fadeUp = {
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }),
 };
 
-const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x/contact-form";
+const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x";
 
 const Contact = () => {
   const { lang } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formElement = e.currentTarget;
-    const formData = new FormData(formElement);
+  e.preventDefault();
 
-    try {
+  const data = new URLSearchParams();
+  data.append("name", form.name);
+  data.append("email", form.email);
+  data.append("message", form.message);
+
+  try {
       const response = await fetch(PAGECLIP_ENDPOINT, {
         method: "POST",
-        body: formData,
-      });
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: data.toString(),
+    });
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
-      }
+    if (!response.ok) throw new Error("Failed");
 
-      toast.success(lang === "hi" ? "संदेश भेज दिया गया! 🙏" : "Message sent successfully! 🙏");
-      setForm({ name: "", email: "", message: "" });
-      formElement.reset();
-    } catch {
-      toast.error(
-        lang === "hi"
-          ? "संदेश भेजने में समस्या हुई, कृपया पुनः प्रयास करें।"
-          : "There was a problem sending your message. Please try again.",
-      );
-    }
-  };
+    toast.success(lang === "hi"
+      ? "आवेदन भेज दिया गया! हम जल्द संपर्क करेंगे 🙏"
+      : "Application submitted! We'll contact you soon 🙏");
+    setForm({ name: "", email: "" , message: "" });
+  } catch {
+    toast.error(lang === "hi"
+      ? "समस्या हुई, पुनः प्रयास करें।"
+      : "Something went wrong, please try again.");
+  }
+};
 
   return (
     <div>
