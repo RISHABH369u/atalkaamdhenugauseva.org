@@ -18,7 +18,7 @@ const fadeUp = {
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.12, duration: 0.6 } }),
 };
 
-const PAGECLIP_ENDPOINT = "https://send.pageclip.co/api_CfAICNgeOMQvVo37gTiVwTAe8yHrvc4x";
+const PAGECLIP_ENDPOINT = "https://send.pageclip.co/lIDN4Qh6pwvVjl1G65spINhgmNXcYYhc";
 
 const Contact = () => {
   const { lang } = useLanguage();
