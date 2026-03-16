@@ -19,6 +19,12 @@ import team11 from "@/assets/team-7.jpg";
 import team12 from "@/assets/team-8.jpg";
 import team13 from "@/assets/team-9.jpg";
 
+import team14 from "@/assets/team-10.jpg";
+import team15 from "@/assets/team-11.jpg";
+import team16 from "@/assets/team-12.jpg";
+import team17 from "@/assets/team-13.jpg";
+import team18 from "@/assets/team-14.jpg";
+
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6 } }),
@@ -249,6 +255,94 @@ Jai Gau Mata. 🙏`,
       en: "Connecting youth volunteers, leading blood donation camps and nature service.",
     },
     fullDesc: { hi: null, en: null },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+
+  {
+    img: team14,
+    name: { hi: "शिवम् पनिका", en: "Shivam Panika" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    fullDesc: { hi: null, en: null },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+
+  {
+    img: team15,
+    name: { hi: "गौरव सिंह बघेल (रामपुर नैकिन,सीधी जिला )", en: "Gaurav Singh Baghel (Rampur Naikin, Sidhi District)" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    fullDesc: { hi: null, en: null },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+
+  {
+    img: team16,
+    name: { hi: "अमीष तिवारी ( जिला उमरिया)", en: "Amish Tiwari (Umaria District)" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    fullDesc: { hi: null, en: null },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+
+  {
+    img: team17,
+    name: { hi: "शुभम पाठक (नारोजाबाद)", en: "Shubham Pathak (Narojabad)" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+    fullDesc: { hi: null, en: null },
+    socials: {
+      facebook: "https://facebook.com",
+      instagram: "https://instagram.com",
+      linkedin: "https://linkedin.com",
+    },
+  },
+
+  {
+    img: team18,
+    name: { hi: "प्रवीण सोनी", en: "Praveen Soni" },
+    role: { hi: "युवा कोऑर्डिनेटर", en: "Youth Coordinator" },
+    desc: {
+      hi: "युवा स्वयंसेवकों को जोड़ना, ब्लड डोनेशन कैंप और प्रकृति सेवा का नेतृत्व।",
+      en: "Connecting youth volunteers, leading blood donation camps and nature service.",
+    },
+
+    fullDesc: {
+      hi: `स्क्रिप्ट राइटर और सोशल मीडिया कोऑर्डिनेटर
+
+धार्मिक भावनाओं से संपर्क में आने और श्री गौरव से प्रेरित होकर, अपनी लेखनी के माध्यम से लोगों में जागरूकता फैलाना`,
+      en: `Script writer and Social Media coordinator
+
+Inspired by coming into contact with religious feelings and Mr. Gaurav, raising awareness among people through one's writing`,
+    },
     socials: {
       facebook: "https://facebook.com",
       instagram: "https://instagram.com",
