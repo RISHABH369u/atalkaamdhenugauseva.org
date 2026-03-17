@@ -203,7 +203,7 @@ Jai Gau Mata. 🙏`,
 
  {
     img: team12,
-    name: { hi: "प्रियांश मिश्रा", en: "Priyansh Mishra" },
+    name: { hi: "बेटू मिश्रा", en: "Betu Mishra" },
     role: { hi: "रेस्क्यूअर", en: "Rescuer" },
     desc: {
       hi: "सामुदायिक जागरूकता अभियान, गौशाला सुधार और प्रशासनिक कार्य का नेतृत्व।",
