@@ -6,6 +6,7 @@ const VapiWidget = "vapi-widget" as any;
 
 const VapiButton = () => {
   const widgetRef = useRef<HTMLElement | null>(null);
+  const PUBLIC_KEY = "c708b507-1972-45a3-9002-75f15e745b58"; // hardcode for now
 
   useEffect(() => {
     const existingScript = document.querySelector(
