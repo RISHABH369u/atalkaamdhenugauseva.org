@@ -1,31 +1,8 @@
 import { useEffect, useRef } from "react";
 import { MessageCircle } from "lucide-react";
 
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      "vapi-widget": React.DetailedHTMLProps<
-        React.HTMLAttributes<HTMLElement>,
-        HTMLElement
-      > & {
-        "public-key"?: string;
-        "assistant-id"?: string;
-        mode?: "chat" | "voice";
-        theme?: "light" | "dark";
-        size?: "tiny" | "compact" | "full";
-        position?: "bottom-right" | "bottom-left" | "top-right" | "top-left";
-        radius?: "none" | "small" | "medium" | "large";
-        "base-color"?: string;
-        "accent-color"?: string;
-        "button-base-color"?: string;
-        "button-accent-color"?: string;
-        "main-label"?: string;
-        "empty-chat-message"?: string;
-        "show-transcript"?: boolean | "true" | "false";
-      };
-    }
-  }
-}
+// custom element fix (no TS error)
+const VapiWidget = "vapi-widget" as any;
 
 const VapiButton = () => {
   const widgetRef = useRef<HTMLElement | null>(null);
@@ -40,7 +17,6 @@ const VapiButton = () => {
       script.src =
         "https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js";
       script.async = true;
-      script.type = "text/javascript";
       document.body.appendChild(script);
     }
   }, []);
@@ -53,32 +29,43 @@ const VapiButton = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div
+      style={{
+        position: "fixed",
+        bottom: "16px",
+        right: "16px",
+        zIndex: 9999,
+      }}
+    >
+      {/* Custom Button */}
       <button
         onClick={openChat}
-        className="bg-secondary text-secondary-foreground p-4 rounded-full shadow-lg hover:scale-110 transition-transform"
-        aria-label="Open AI assistant"
+        style={{
+          backgroundColor: "#16a34a",
+          color: "white",
+          padding: "12px",
+          borderRadius: "999px",
+          boxShadow: "0 8px 20px rgba(0,0,0,0.2)",
+          border: "none",
+          cursor: "pointer",
+        }}
       >
-        <MessageCircle className="h-6 w-6" />
+        <MessageCircle size={22} />
       </button>
 
-      <vapi-widget
-        ref={widgetRef as any}
+      {/* Vapi Widget */}
+      <VapiWidget
+        ref={widgetRef}
         public-key={import.meta.env.VITE_VAPI_PUBLIC_KEY}
         assistant-id="7f44a8b8-a6e8-4f39-9565-49dc412d2fbf"
         mode="chat"
-        size="full"
+        size="compact"
         theme="light"
-        position="bottom-right"
-        radius="large"
-        base-color="#ffffff"
-        accent-color="#16a34a"
-        button-base-color="#16a34a"
-        button-accent-color="#ffffff"
-        main-label="Chat with us"
-        empty-chat-message="Hi! How can I help you today?"
-        show-transcript="false"
-      ></vapi-widget>
+        show-transcript={false}
+        style={{
+          maxWidth: "calc(100vw - 16px)",
+        }}
+      />
     </div>
   );
 };
