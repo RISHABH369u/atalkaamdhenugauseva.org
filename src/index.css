@@ -101,6 +101,21 @@
   }
 }
 
+
+/* Hide Vapi's default built-in button */
+vapi-widget::part(button) {
+  display: none !important;
+}
+
+vapi-widget [data-testid="vapi-button"],
+vapi-widget .vapi-btn,
+vapi-widget button:first-child {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;

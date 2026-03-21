@@ -14,7 +14,7 @@ const WhatsAppButton = () => {
       whileTap={{ scale: 0.95 }}
       style={{
         position: "fixed",
-        bottom: "24px",
+        bottom: "90px",   // Sabse neeche
         right: "16px",
         zIndex: 9999,
         width: "52px",
@@ -28,7 +28,6 @@ const WhatsAppButton = () => {
         textDecoration: "none",
       }}
     >
-      {/* WhatsApp SVG Icon */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="26"

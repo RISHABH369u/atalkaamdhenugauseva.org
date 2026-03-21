@@ -17,9 +17,8 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      {/* WhatsApp at bottom — VAPI above it, no overlap */}
-      <WhatsAppButton />
-      <VapiButton />
+      <WhatsAppButton />  {/* bottom: 24px — sabse neeche */}
+      <VapiButton />      {/* bottom: 80px — WhatsApp ke upar */}
     </div>
   );
 };
