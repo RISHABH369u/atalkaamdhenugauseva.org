@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Image, Play, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Image, Play, X, ChevronLeft, ChevronRight, Youtube } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -34,12 +34,34 @@ const photos = [
   { id: 12, src: event1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
 ];
 
+// ============================================================
+// 🎬 VIDEOS — SIRF ID REPLACE KARO
+// YouTube URL: https://youtube.com/watch?v=XXXX → ID = XXXX
+// YouTube Short: https://youtube.com/shorts/XXXX → ID = XXXX
+// ============================================================
 const videos = [
-  { id: "J7GY1Xg6X20", title: { hi: "गौमाता रेस्क्यू ऑपरेशन", en: "Cow Rescue Operation" } },
-  { id: "PkZNo7MFNFg", title: { hi: "गौ आश्रम की सैर", en: "Cow Shelter Tour" } },
-  { id: "EngW7tLk6R8", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding Event" } },
-  { id: "L_LUpnjgPso", title: { hi: "गौसेवा की कहानी", en: "Story of Cow Service" } },
+  {
+    id: "REPLACE_VIDEO_ID_1",           // ← apna YouTube video ID daalo
+    title: { hi: "गौमाता रेस्क्यू", en: "Cow Rescue" },
+    type: "video" as const,
+  },
+  {
+    id: "REPLACE_VIDEO_ID_2",           // ← apna YouTube video ID daalo
+    title: { hi: "गौ आश्रम की सैर", en: "Shelter Tour" },
+    type: "video" as const,
+  },
+  {
+    id: "REPLACE_SHORT_ID_1",           // ← apna YouTube Short ID daalo
+    title: { hi: "रेस्क्यू शॉर्ट्स", en: "Rescue Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "REPLACE_SHORT_ID_2",           // ← apna YouTube Short ID daalo
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
 ];
+// ============================================================
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -57,6 +79,9 @@ const Gallery = () => {
   const closeLightbox = () => setLightbox(null);
   const nextPhoto = () => setLightbox((prev) => prev !== null ? (prev + 1) % filteredPhotos.length : null);
   const prevPhoto = () => setLightbox((prev) => prev !== null ? (prev - 1 + filteredPhotos.length) % filteredPhotos.length : null);
+
+  const regularVideos = videos.filter((v) => v.type === "video");
+  const shorts = videos.filter((v) => v.type === "short");
 
   return (
     <div>
@@ -91,6 +116,7 @@ const Gallery = () => {
               </TabsTrigger>
             </TabsList>
 
+            {/* ── PHOTOS TAB ── */}
             <TabsContent value="photos">
               <div className="flex flex-wrap gap-3 mb-10 justify-center">
                 {categories.map((cat) => (
@@ -128,7 +154,6 @@ const Gallery = () => {
                           loading="lazy"
                         />
                       </div>
-                      {/* Overlay with description */}
                       <div className="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4">
                         <h4 className="font-display font-bold text-cream text-sm md:text-base mb-1">{photo.title[lang]}</h4>
                         <p className="font-body text-cream/70 text-xs md:text-sm line-clamp-2">{photo.desc[lang]}</p>
@@ -139,28 +164,77 @@ const Gallery = () => {
               </div>
             </TabsContent>
 
+            {/* ── VIDEOS TAB ── */}
             <TabsContent value="videos">
-              <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                {videos.map((video, i) => (
-                  <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-                    <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                      <div className="aspect-video">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${video.id}`}
-                          title={t(video.title, lang)}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          className="w-full h-full"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="p-5 bg-card">
-                        <h3 className="font-display font-bold text-lg">{t(video.title, lang)}</h3>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+
+              {/* Regular Videos */}
+              {regularVideos.length > 0 && (
+                <>
+                  <div className="flex items-center gap-3 mb-6">
+                    <Youtube className="h-6 w-6 text-red-500" />
+                    <h2 className="text-2xl font-display font-bold">
+                      {lang === "hi" ? "वीडियो" : "Videos"}
+                    </h2>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
+                    {regularVideos.map((video, i) => (
+                      <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+                        <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                          <div className="aspect-video">
+                            <iframe
+                              src={`https://www.youtube.com/embed/${video.id}`}
+                              title={t(video.title, lang)}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              className="w-full h-full"
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="p-5 bg-card">
+                            <h3 className="font-display font-bold text-lg">{t(video.title, lang)}</h3>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* YouTube Shorts */}
+              {shorts.length > 0 && (
+                <>
+                  <div className="flex items-center gap-3 mb-6">
+                    <Youtube className="h-6 w-6 text-red-500" />
+                    <h2 className="text-2xl font-display font-bold">
+                      {lang === "hi" ? "शॉर्ट्स" : "Shorts"}
+                    </h2>
+                  </div>
+                  {/* Shorts — portrait layout (9:16) */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                    {shorts.map((video, i) => (
+                      <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+                        <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                          {/* 9:16 aspect ratio for Shorts */}
+                          <div style={{ position: "relative", paddingTop: "177.78%" }}>
+                            <iframe
+                              src={`https://www.youtube.com/embed/${video.id}`}
+                              title={t(video.title, lang)}
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="p-4 bg-card">
+                            <h3 className="font-display font-bold text-sm">{t(video.title, lang)}</h3>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </>
+              )}
+
             </TabsContent>
           </Tabs>
         </div>

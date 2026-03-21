@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
+import VapiButton from "./VapiButton";
 
 const Layout = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
@@ -16,7 +17,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      {/* WhatsApp at bottom — VAPI above it, no overlap */}
       <WhatsAppButton />
+      <VapiButton />
     </div>
   );
 };
