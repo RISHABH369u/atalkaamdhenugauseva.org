@@ -1,4 +1,37 @@
+<<<<<<< HEAD
 import { motion } from "framer-motion";
+=======
+import { useEffect, useRef } from "react";
+import { MessageCircle } from "lucide-react";
+
+// custom element fix (no TS error)
+const VapiWidget = "vapi-widget" as any;
+
+const VapiButton = () => {
+  const widgetRef = useRef<HTMLElement | null>(null);
+  const PUBLIC_KEY = "c708b507-1972-45a3-9002-75f15e745b58"; // hardcode for now
+
+  useEffect(() => {
+    const existingScript = document.querySelector(
+      'script[src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js"]'
+    );
+
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src =
+        "https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+  const openChat = () => {
+    const widget = widgetRef.current || document.querySelector("vapi-widget");
+    if (widget) {
+      widget.setAttribute("open", "true");
+    }
+  };
+>>>>>>> f9e23e073ab00e2d5427d7598ea73ed45f38b529
 
 const WhatsAppButton = () => {
   return (
@@ -42,4 +75,8 @@ const WhatsAppButton = () => {
   );
 };
 
+<<<<<<< HEAD
 export default WhatsAppButton;
+=======
+export default VapiButton;
+>>>>>>> f9e23e073ab00e2d5427d7598ea73ed45f38b529
