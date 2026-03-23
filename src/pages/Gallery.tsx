@@ -16,6 +16,12 @@ import event1 from "@/assets/yatra-1.jpg";
 import event2 from "@/assets/frutparty-1.jpg";
 import products from "@/assets/products.jpg";
 import heroBg from "@/assets/feedingcow.jpg";
+import achievement1 from "@/assets/achievement_2.jpg";
+import achievement3 from "@/assets/achievement_4.jpg";
+import achievement4 from "@/assets/achievement_5.jpg";
+import achievement5 from "@/assets/achievement_6.jpg";
+import achievement6 from "@/assets/moneyaward-1.jpg";
+
 
 const categories = ["all", "rescue", "shelter", "events"] as const;
 
@@ -32,6 +38,13 @@ const photos = [
   { id: 10, src: shelter2, category: "shelter" as const, alt: "Large shelter view", title: { hi: "गौशाला दृश्य", en: "Shelter View" }, desc: { hi: "विस्तृत गौशाला परिसर जहाँ सैकड़ों गौवंश की देखभाल होती है", en: "Expansive shelter campus where hundreds of cattle are cared for" } },
   { id: 11, src: rescue1, category: "rescue" as const, alt: "Treatment", title: { hi: "आपातकालीन उपचार", en: "Emergency Treatment" }, desc: { hi: "सड़क दुर्घटना में घायल गाय का तत्काल उपचार", en: "Immediate treatment of cow injured in road accident" } },
   { id: 12, src: event1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+
+
+  { id: 12, src: achievement1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  { id: 12, src: achievement6, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  { id: 12, src: achievement3, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  { id: 12, src: achievement4, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  { id: 12, src: achievement5, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
 ];
 
 // ============================================================
