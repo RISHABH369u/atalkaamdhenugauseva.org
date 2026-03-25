@@ -58,26 +58,61 @@ const photos = [
 // YouTube Short: https://youtube.com/shorts/XXXX → ID = XXXX
 // ============================================================
 const videos = [
+
+  // ======================Big Videos======================================
   {
-    id: "REPLACE_VIDEO_ID_1",
-    title: { hi: "गौमाता रेस्क्यू", en: "Cow Rescue" },
+    id: "5v3sp_h5Fq4",
+    title: { hi: "रेस्क्यू", en: "Cow Rescue" },
     type: "video" as const,
   },
   {
-    id: "REPLACE_VIDEO_ID_2",
+    id: "EzWaO8dnK_A",
     title: { hi: "गौ आश्रम की सैर", en: "Shelter Tour" },
     type: "video" as const,
   },
+
+  // ========================Shorts====================================
   {
-    id: "REPLACE_SHORT_ID_1",
-    title: { hi: "रेस्क्यू शॉर्ट्स", en: "Rescue Shorts" },
+    id: "7-p4Jkapqys",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Rescue Shorts" },
     type: "short" as const,
   },
   {
-    id: "REPLACE_SHORT_ID_2",
+    id: "j2UTAiZMUZE",
+    title: { hi: "रेस्क्यू शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "1GU9-QQGHys",
     title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
     type: "short" as const,
   },
+  {
+    id: "897Lp4lUsu4",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "F1YqNXnWQJM",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "IcM-v3QjIak",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "HifEGlnlwrs",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+  {
+    id: "lUqkQ8qfo6c",
+    title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
+    type: "short" as const,
+  },
+
 ];
 // ============================================================
 
