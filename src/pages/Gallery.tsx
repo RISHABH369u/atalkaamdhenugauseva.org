@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Image, Play, X, ChevronLeft, ChevronRight, Youtube } from "lucide-react";
+import { Image, Play, X, ChevronLeft, ChevronRight, Youtube, Trophy } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
@@ -22,29 +22,34 @@ import achievement4 from "@/assets/achievement_5.jpg";
 import achievement5 from "@/assets/achievement_6.jpg";
 import achievement6 from "@/assets/moneyaward-1.jpg";
 
-
-const categories = ["all", "rescue", "shelter", "events"] as const;
+// ✅ "awards" category add kiya
+const categories = ["all", "rescue", "shelter", "events", "awards"] as const;
 
 const photos = [
+  // ── Rescue ──
   { id: 1, src: rescue3, category: "rescue" as const, alt: "Veterinarian treating cow", title: { hi: "पशु चिकित्सक द्वारा उपचार", en: "Veterinary Treatment" }, desc: { hi: "घायल पिल्ले का पशु चिकित्सक द्वारा कल्याणपुर गौ हॉस्पिटल में उपचार", en: "Injured puppy being treated by veterinarian at Kalyanpur Cow Hospital" } },
-  { id: 2, src: shelter1, category: "shelter" as const, alt: "Cows in shelter", title: { hi: "गौ आश्रम", en: "Cow Shelter" }, desc: { hi: "शहडोल गौ आश्रम में गौवंश की देखभाल", en: "Cattle care at Shahdol Cow Shelter" } },
-  { id: 3, src: event2, category: "events" as const, alt: "Community feeding event", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding" }, desc: { hi: "गौवंश और निराश्रित पशुओं के लिए भंडारे का आयोजन", en: "Feeding event organized for cattle and destitute animals" } },
   { id: 4, src: rescue2, category: "rescue" as const, alt: "Night rescue operation", title: { hi: "रात्रि रेस्क्यू ऑपरेशन", en: "Night Rescue Operation" }, desc: { hi: "आपातकालीन रात्रि रेस्क्यू — घायल गाय को सुरक्षित स्थान पर लाया गया", en: "Emergency night rescue — injured cow brought to safety" } },
+  { id: 11, src: rescue1, category: "rescue" as const, alt: "Treatment", title: { hi: "आपातकालीन उपचार", en: "Emergency Treatment" }, desc: { hi: "सड़क दुर्घटना में घायल गाय का तत्काल उपचार", en: "Immediate treatment of cow injured in road accident" } },
+
+  // ── Shelter ──
+  { id: 2, src: shelter1, category: "shelter" as const, alt: "Cows in shelter", title: { hi: "गौ आश्रम", en: "Cow Shelter" }, desc: { hi: "शहडोल गौ आश्रम में गौवंश की देखभाल", en: "Cattle care at Shahdol Cow Shelter" } },
   { id: 5, src: cowPortrait, category: "shelter" as const, alt: "Mother cow with calf", title: { hi: "माँ और बछड़ा", en: "Mother & Calf" }, desc: { hi: "आश्रम में गौमाता अपने बछड़े के साथ — परिवार की तरह देखभाल", en: "Mother cow with her calf at the shelter — cared for like family" } },
+  { id: 8, src: heroBg, category: "shelter" as const, alt: "Cows being fed", title: { hi: "भोजन सेवा", en: "Feeding Service" }, desc: { hi: "गौवंश को ताजा चारा और भोजन दिया जा रहा है", en: "Cattle being served fresh fodder and food" } },
+  { id: 10, src: shelter2, category: "shelter" as const, alt: "Large shelter view", title: { hi: "गौशाला दृश्य", en: "Shelter View" }, desc: { hi: "विस्तृत गौशाला परिसर जहाँ सैकड़ों गौवंश की देखभाल होती है", en: "Expansive shelter campus where hundreds of cattle are cared for" } },
+
+  // ── Events ──
+  { id: 3, src: event2, category: "events" as const, alt: "Community feeding event", title: { hi: "सामुदायिक भंडारा", en: "Community Feeding" }, desc: { hi: "गौवंश और निराश्रित पशुओं के लिए भंडारे का आयोजन", en: "Feeding event organized for cattle and destitute animals" } },
   { id: 6, src: teamWork, category: "events" as const, alt: "Team working together", title: { hi: "टीम कार्य", en: "Team Work" }, desc: { hi: "स्वयंसेवक मिलकर गौशाला की सफाई और मरम्मत कर रहे हैं", en: "Volunteers working together on shelter cleaning and maintenance" } },
   { id: 7, src: natureService, category: "events" as const, alt: "Tree planting", title: { hi: "प्रकृति सेवा", en: "Nature Service" }, desc: { hi: "वृक्षारोपण अभियान — प्रकृति और पशुओं दोनों की सेवा", en: "Tree planting drive — serving both nature and animals" } },
-  { id: 8, src: heroBg, category: "shelter" as const, alt: "Cows being fed", title: { hi: "भोजन सेवा", en: "Feeding Service" }, desc: { hi: "गौवंश को ताजा चारा और भोजन दिया जा रहा है", en: "Cattle being served fresh fodder and food" } },
   { id: 9, src: products, category: "events" as const, alt: "Cow products", title: { hi: "गौ उत्पाद", en: "Cow Products" }, desc: { hi: "शुद्ध गोबर से बने कंडे और जैविक खाद — निशुल्क वितरण", en: "Pure cow dung cakes and organic manure — free distribution" } },
-  { id: 10, src: shelter2, category: "shelter" as const, alt: "Large shelter view", title: { hi: "गौशाला दृश्य", en: "Shelter View" }, desc: { hi: "विस्तृत गौशाला परिसर जहाँ सैकड़ों गौवंश की देखभाल होती है", en: "Expansive shelter campus where hundreds of cattle are cared for" } },
-  { id: 11, src: rescue1, category: "rescue" as const, alt: "Treatment", title: { hi: "आपातकालीन उपचार", en: "Emergency Treatment" }, desc: { hi: "सड़क दुर्घटना में घायल गाय का तत्काल उपचार", en: "Immediate treatment of cow injured in road accident" } },
-  { id: 12, src: event1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  { id: 12, src: event1, category: "events" as const, alt: "Awareness program", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
 
-
-  { id: 12, src: achievement1, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
-  { id: 12, src: achievement6, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
-  { id: 12, src: achievement3, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
-  { id: 12, src: achievement4, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
-  { id: 12, src: achievement5, category: "events" as const, alt: "Event", title: { hi: "जागरूकता कार्यक्रम", en: "Awareness Program" }, desc: { hi: "गौसेवा और पर्यावरण संरक्षण पर जागरूकता अभियान", en: "Awareness campaign on cow service and environmental protection" } },
+  // ── Awards ── (unique IDs fixed)
+  { id: 13, src: achievement1, category: "awards" as const, alt: "Award ceremony", title: { hi: "सम्मान समारोह", en: "Award Ceremony" }, desc: { hi: "गौसेवा के क्षेत्र में उत्कृष्ट कार्य के लिए सम्मानित किया गया", en: "Honored for outstanding work in the field of cow service" } },
+  { id: 14, src: achievement6, category: "awards" as const, alt: "Recognition award", title: { hi: "मान्यता पुरस्कार", en: "Recognition Award" }, desc: { hi: "सामाजिक सेवा में योगदान के लिए विशेष पुरस्कार", en: "Special award for contribution to social service" } },
+  { id: 15, src: achievement3, category: "awards" as const, alt: "Achievement award", title: { hi: "उपलब्धि पुरस्कार", en: "Achievement Award" }, desc: { hi: "7+ वर्षों की अथक सेवा के लिए सम्मान", en: "Honor for 7+ years of tireless service" } },
+  { id: 16, src: achievement4, category: "awards" as const, alt: "Certificate of excellence", title: { hi: "श्रेष्ठता प्रमाण पत्र", en: "Certificate of Excellence" }, desc: { hi: "गौवंश संरक्षण में उल्लेखनीय योगदान के लिए प्रमाण पत्र", en: "Certificate for remarkable contribution to cattle conservation" } },
+  { id: 17, src: achievement5, category: "awards" as const, alt: "Honor award", title: { hi: "गौसेवा सम्मान", en: "Gauseva Honor" }, desc: { hi: "समाज और गौवंश की सेवा में विशिष्ट योगदान के लिए", en: "For distinguished contribution to society and cattle welfare" } },
 ];
 
 // ============================================================
@@ -54,22 +59,22 @@ const photos = [
 // ============================================================
 const videos = [
   {
-    id: "REPLACE_VIDEO_ID_1",           // ← apna YouTube video ID daalo
+    id: "REPLACE_VIDEO_ID_1",
     title: { hi: "गौमाता रेस्क्यू", en: "Cow Rescue" },
     type: "video" as const,
   },
   {
-    id: "REPLACE_VIDEO_ID_2",           // ← apna YouTube video ID daalo
+    id: "REPLACE_VIDEO_ID_2",
     title: { hi: "गौ आश्रम की सैर", en: "Shelter Tour" },
     type: "video" as const,
   },
   {
-    id: "REPLACE_SHORT_ID_1",           // ← apna YouTube Short ID daalo
+    id: "REPLACE_SHORT_ID_1",
     title: { hi: "रेस्क्यू शॉर्ट्स", en: "Rescue Shorts" },
     type: "short" as const,
   },
   {
-    id: "REPLACE_SHORT_ID_2",           // ← apna YouTube Short ID daalo
+    id: "REPLACE_SHORT_ID_2",
     title: { hi: "गौसेवा शॉर्ट्स", en: "Gauseva Shorts" },
     type: "short" as const,
   },
@@ -79,6 +84,15 @@ const videos = [
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.06, duration: 0.4 } }),
+};
+
+// Category label map
+const categoryLabels: Record<string, { hi: string; en: string }> = {
+  all:    { hi: "सभी",      en: "All" },
+  rescue: { hi: "रेस्क्यू", en: "Rescue" },
+  shelter:{ hi: "आश्रम",    en: "Shelter" },
+  events: { hi: "कार्यक्रम", en: "Events" },
+  awards: { hi: "पुरस्कार", en: "Awards" },
 };
 
 const Gallery = () => {
@@ -131,22 +145,41 @@ const Gallery = () => {
 
             {/* ── PHOTOS TAB ── */}
             <TabsContent value="photos">
+              {/* Filter Buttons */}
               <div className="flex flex-wrap gap-3 mb-10 justify-center">
                 {categories.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setFilter(cat)}
-                    className={`px-6 py-2.5 rounded-xl text-sm font-body font-bold transition-all duration-300 ${
+                    className={`px-6 py-2.5 rounded-xl text-sm font-body font-bold transition-all duration-300 flex items-center gap-2 ${
                       filter === cat
                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
                         : "bg-muted text-muted-foreground hover:bg-accent hover:shadow-md"
                     }`}
                   >
-                    {t(translations.gallery.categories[cat], lang)}
+                    {cat === "awards" && <Trophy className="h-3.5 w-3.5" />}
+                    {categoryLabels[cat]?.[lang] ?? t(translations.gallery.categories[cat as keyof typeof translations.gallery.categories], lang)}
                   </button>
                 ))}
               </div>
 
+              {/* Awards banner when awards filter is active */}
+              {filter === "awards" && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mb-8 p-4 rounded-2xl bg-gradient-to-r from-gold/20 to-primary/10 border border-gold/30 flex items-center gap-3 max-w-2xl mx-auto"
+                >
+                  <Trophy className="h-6 w-6 text-gold shrink-0" />
+                  <p className="font-body text-sm text-muted-foreground">
+                    {lang === "hi"
+                      ? "7+ वर्षों की अथक सेवा में हमें अनेक पुरस्कारों और सम्मानों से नवाज़ा गया है।"
+                      : "Over 7+ years of tireless service, we have been honored with numerous awards and recognitions."}
+                  </p>
+                </motion.div>
+              )}
+
+              {/* Photo Grid */}
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {filteredPhotos.map((photo, i) => (
                   <motion.div
@@ -167,6 +200,12 @@ const Gallery = () => {
                           loading="lazy"
                         />
                       </div>
+                      {/* Award badge on awards category */}
+                      {photo.category === "awards" && (
+                        <div className="absolute top-2 left-2 bg-gold/90 backdrop-blur-sm rounded-full p-1.5">
+                          <Trophy className="h-3 w-3 text-white" />
+                        </div>
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-earth/90 via-earth/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4">
                         <h4 className="font-display font-bold text-cream text-sm md:text-base mb-1">{photo.title[lang]}</h4>
                         <p className="font-body text-cream/70 text-xs md:text-sm line-clamp-2">{photo.desc[lang]}</p>
@@ -179,7 +218,6 @@ const Gallery = () => {
 
             {/* ── VIDEOS TAB ── */}
             <TabsContent value="videos">
-
               {/* Regular Videos */}
               {regularVideos.length > 0 && (
                 <>
@@ -222,12 +260,10 @@ const Gallery = () => {
                       {lang === "hi" ? "शॉर्ट्स" : "Shorts"}
                     </h2>
                   </div>
-                  {/* Shorts — portrait layout (9:16) */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
                     {shorts.map((video, i) => (
                       <motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
                         <div className="overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                          {/* 9:16 aspect ratio for Shorts */}
                           <div style={{ position: "relative", paddingTop: "177.78%" }}>
                             <iframe
                               src={`https://www.youtube.com/embed/${video.id}`}
@@ -247,7 +283,6 @@ const Gallery = () => {
                   </div>
                 </>
               )}
-
             </TabsContent>
           </Tabs>
         </div>
@@ -287,7 +322,8 @@ const Gallery = () => {
                 className="w-full max-h-[70vh] object-contain rounded-2xl"
               />
               <div className="mt-4 text-center">
-                <h3 className="font-display font-bold text-xl text-cream mb-2">
+                <h3 className="font-display font-bold text-xl text-cream mb-2 flex items-center justify-center gap-2">
+                  {filteredPhotos[lightbox].category === "awards" && <Trophy className="h-5 w-5 text-gold" />}
                   {filteredPhotos[lightbox].title[lang]}
                 </h3>
                 <p className="font-body text-cream/60 text-sm max-w-xl mx-auto">
