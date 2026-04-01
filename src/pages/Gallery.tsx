@@ -75,7 +75,7 @@ const photos = [
 
 // ================================================================
 // 🎬 VIDEOS — ID replace karo
-   Regular: https://youtube.com/watch?v=vnPsMlBFUlU
+ //  Regular: https://youtube.com/watch?v=vnPsMlBFUlU
 // Short:   https://youtube.com/shorts/XXXX  → id = "XXXX"
 // Wildlife video add karne ke liye type: "wildlife_video" use karo
 // ================================================================
@@ -96,8 +96,8 @@ const videos = [
 
   // ================================================================
   // 🦁 WILDLIFE VIDEOS — Yahan add karo
-   { id: "YOUR_WILDLIFE_VIDEO_ID", title: { hi: "वन्यजीव रेस्क्यू", en: "Wildlife Rescue" }, type: "wildlife_video" as const },
-  // { id: "YOUR_WILDLIFE_SHORT_ID", title: { hi: "वन्यजीव शॉर्ट",    en: "Wildlife Short"  }, type: "wildlife_short" as const },
+   { id: "vnPsMlBFUlU", title: { hi: "वन्यजीव रेस्क्यू", en: "Wildlife Rescue" }, type: "wildlife_video" as const },
+   { id: "8yY0FYCuZFc", title: { hi: "वन्यजीव शॉर्ट",    en: "Wildlife Short"  }, type: "wildlife_short" as const },
   // ================================================================
 ];
 
