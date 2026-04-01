@@ -68,7 +68,7 @@ const photos = [
   // 🦁 WILDLIFE — Yahan apni images add karo
 
    { id: 18, src: wildlife1, category: "wildlife" as const, alt: "Injured deer rescue", title: { hi: "हिरण रेस्क्यू", en: "Deer Rescue" }, desc: { hi: "घायल हिरण का सफल रेस्क्यू और उपचार", en: "Successful rescue and treatment of injured deer" } },
-   { id: 19, src: wildlife2, category: "wildlife" as const, alt: "Bird rescue",         title: { hi: "हिरण रेस्क्यू", en: "Deer Rescue" }, desc: { hi: "घायल पक्षी का उपचार और पुनर्वास", en: "Treatment and rehabilitation of injured Dear" } },
+   { id: 19, src: wildlife2, category: "wildlife" as const, alt: "Bird rescue",         title: { hi: "हिरण रेस्क्यू", en: "Deer Rescue" }, desc: { hi: "घायल हिरण का उपचार और पुनर्वास", en: "Treatment and rehabilitation of injured Dear" } },
   // { id: 20, src: wildlife3, category: "wildlife" as const, alt: "Snake rescue",        title: { hi: "सर्प रेस्क्यू", en: "Snake Rescue" }, desc: { hi: "आवासीय क्षेत्र से सर्प को सुरक्षित निकाला गया", en: "Snake safely rescued from residential area" } },
   // ================================================================
 ];
