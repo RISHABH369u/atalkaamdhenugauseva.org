@@ -24,6 +24,44 @@ import achievement6 from "@/assets/moneyaward-1.jpg";
 import wildlife1 from "@/assets/wildlife-1.jpg";
 import wildlife2 from "@/assets/wildlife-2.jpg";
 
+import news_1 from "@/assets/news_1.jpg";
+import news_2 from "@/assets/news_2.jpg";
+import news_3 from "@/assets/news_3.jpg";
+import news_4 from "@/assets/news_4.jpg";
+import news_5 from "@/assets/news_5.jpg";
+import news_6 from "@/assets/news_6.jpg";
+import news_7 from "@/assets/news_7.jpg";
+import news_8 from "@/assets/news_8.jpg";
+import news_9 from "@/assets/news_9.jpg";
+import news_10 from "@/assets/news_10.jpg";
+import news_11 from "@/assets/news_11.jpg";
+import news_12 from "@/assets/news_12.jpg";
+import news_13 from "@/assets/news_13.jpg";
+import news_14 from "@/assets/news_14.jpg";
+import news_15 from "@/assets/news_15.jpg";
+import news_16 from "@/assets/news_16.jpg";
+import news_17 from "@/assets/news_17.jpg";
+import news_18 from "@/assets/news_18.jpg";
+import news_19 from "@/assets/news_19.jpg";
+import news_20 from "@/assets/news_20.jpg";
+import news_21 from "@/assets/news_21.jpg";
+import news_22 from "@/assets/news_22.jpg";
+import news_23 from "@/assets/news_23.jpg";
+import news_24 from "@/assets/news_24.jpg";
+import news_25 from "@/assets/news_25.jpg";
+import news_26 from "@/assets/news_26.jpg";
+import news_27 from "@/assets/news_27.jpg";
+import news_28 from "@/assets/news_28.jpg";
+import news_29 from "@/assets/news_29.jpg";
+import news_30 from "@/assets/news_30.jpg";
+import news_31 from "@/assets/news_31.jpg";
+import news_32 from "@/assets/news_32.jpg";
+import news_33 from "@/assets/news_33.jpg";
+import news_34 from "@/assets/news_34.jpg";
+import news_35 from "@/assets/news_35.jpg";
+import news_36 from "@/assets/news_36.jpg";
+
+
 // ================================================================
 // 📰 NEWS IMAGES — Yahan apni news images import karo
 // Step 1: Apni newspaper cut / news images src/assets/ mein rakh do
@@ -72,9 +110,44 @@ const photos = [
   // ================================================================
   // 📰 NEWS — Yahan apni news images add karo
   // Example:
-  // { id: 20, src: news1, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" }, desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
-  // { id: 21, src: news2, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
-  // { id: 22, src: news3, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+   { id: 20, src: news_1, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" }, desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+   { id: 21, src: news_2, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+   { id: 22, src: news_3, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 23, src: news_4, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 24, src: news_5, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 25, src: news_6, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 26, src: news_7, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 27, src: news_8, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 28, src: news_9, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 29, src: news_10, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 30, src: news_11, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 31, src: news_12, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 32, src: news_13, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 33, src: news_14, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+
+    { id: 34, src: news_15, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 35, src: news_16, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 36, src: news_17, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 37, src: news_18, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 38, src: news_19, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 39, src: news_20, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 40, src: news_21, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 41, src: news_22, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 42, src: news_23, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 43, src: news_24, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 44, src: news_25, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 45, src: news_26, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 46, src: news_27, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 47, src: news_28, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 48, src: news_29, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 49, src: news_30, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 50, src: news_31, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    { id: 51, src: news_32, category: "news" as const, alt: "News report",        title: { hi: "न्यूज़ रिपोर्ट", en: "News Report" },         desc: { hi: "स्थानीय समाचार पत्र में रेस्क्यू ऑपरेशन की कवरेज", en: "Rescue operation coverage in local newspaper" } },
+    { id: 52, src: news_33, category: "news" as const, alt: "Media coverage",     title: { hi: "मीडिया कवरेज", en: "Media Coverage" },        desc: { hi: "टेलीविज़न चैनल पर संस्थान का विशेष कार्यक्रम", en: "Special feature on TV channel about the organization" } },
+    { id: 53, src: news_34, category: "news" as const, alt: "Newspaper article",  title: { hi: "अखबार लेख", en: "Newspaper Article" },     desc: { hi: "दैनिक जागरण में गौसेवा पर लेख", en: "Article on cow service in Dainik Jagran" } },
+    { id: 54, src: news_35, category: "news" as const, alt: "News coverage",     title: { hi: "समाचार कवरेज", en: "News Coverage" },        desc: { hi: "स्थानीय टीवी चैनल पर रेस्क्यू ऑपरेशन की खबर", en: "News of rescue operation on local TV channel" } },
+    { id: 55, src: news_36, category: "news" as const, alt: "Newspaper coverage", title: { hi: "अखबार में खबर", en: "Newspaper Coverage" },     desc: { hi: "दैनिक भास्कर में संस्थान की गौसेवा की खबर", en: "NGO's cow service covered in Dainik Bhaskar" } },
+    
   // ================================================================
 ];
 
