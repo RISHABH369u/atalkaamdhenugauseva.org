@@ -6,8 +6,12 @@ export interface DonationPayload {
 }
 
 export async function startIciciDonation(data: DonationPayload): Promise<void> {
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  const rawUrl = import.meta.env.VITE_SUPABASE_URL || "";
+  const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || "").trim();
+
+  // Extract clean https://...supabase.co even if markdown brackets were pasted
+  const urlMatch = rawUrl.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i);
+  const supabaseUrl = urlMatch ? urlMatch[0] : rawUrl.trim().replace(/\/+$/, "");
 
   if (!supabaseUrl || !supabaseAnonKey) {
     throw new Error("Supabase configuration missing. Check .env or GitHub Secrets.");
@@ -17,6 +21,7 @@ export async function startIciciDonation(data: DonationPayload): Promise<void> {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      apikey: supabaseAnonKey,
       Authorization: `Bearer ${supabaseAnonKey}`,
     },
     body: JSON.stringify(data),
