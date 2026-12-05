@@ -37,11 +37,11 @@ const App = () => (
               <Route path="/team" element={<Team />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/donate" element={<Donate />} />
+              <Route path="/payment-status" element={<PaymentStatus />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/volunteer" element={<Volunteer />} />
               <Route path="/stories" element={<SuccessStories />} />
               <Route path="/faq" element={<FAQ />} />
-              <Route path="/payment-status" element={<PaymentStatus />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
