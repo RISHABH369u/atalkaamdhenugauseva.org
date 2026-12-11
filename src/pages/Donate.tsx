@@ -16,7 +16,8 @@ import { translations, t } from "@/i18n/translations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { startIciciDonation } from "@/lib/iciciPayment";
+//import { startIciciDonation } from "@/lib/iciciPayment";
+//abhi ke liye payment system hata ra hu
 import donateBg from "@/assets/cow32.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
 import upiQR from "@/assets/qr-code.png";
