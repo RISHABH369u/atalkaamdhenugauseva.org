@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Calendar, Quote, Heart, Users } from "lucide-react";
+import { MapPin, Calendar, Quote, Heart, Users, Building2, Mail, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Card, CardContent } from "@/components/ui/card";
@@ -88,6 +88,23 @@ const About = () => {
                   <p className="font-body text-lg text-muted-foreground leading-relaxed mb-6">
                     {t(translations.about.establish, lang)}
                   </p>
+                  <div className="bg-muted/80 border border-border rounded-xl p-4 mb-6 space-y-1.5 font-body text-sm">
+                    <div className="flex items-center gap-2 font-bold text-foreground">
+                      <Building2 className="h-4 w-4 text-primary shrink-0" />
+                      <span>M/S. Atal Kaamdhenu Gausewa Sansthan</span>
+                    </div>
+                    <p className="text-muted-foreground text-xs leading-relaxed pl-6">
+                      134/3 Kalyanpur, Shahdol, Tehsil Sohagpur, District Shahdol, Madhya Pradesh, India - 484001
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 pl-6 text-xs">
+                      <a href="mailto:gauravbharat10@gmail.com" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                        <Mail className="h-3 w-3" /> gauravbharat10@gmail.com
+                      </a>
+                      <a href="tel:+919340503534" className="inline-flex items-center gap-1 text-primary hover:underline font-medium">
+                        <Phone className="h-3 w-3" /> +91 9340503534
+                      </a>
+                    </div>
+                  </div>
                   <div className="flex flex-wrap gap-3">
                     <div className="bg-primary/10 px-5 py-2.5 rounded-full">
                       <span className="font-body font-bold text-primary">

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, MapPin, Heart, ArrowUp, Instagram } from "lucide-react";
+import { Phone, MapPin, Heart, ArrowUp, Instagram, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import SocialLinks from "./SocialLinks";
@@ -14,7 +14,7 @@ const Footer = () => {
     <footer className="bg-earth text-cream">
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
@@ -33,6 +33,9 @@ const Footer = () => {
                 </div>
               </div>
             </div>
+            <p className="text-xs font-body font-semibold text-gold/90 mb-2">
+              M/S. Atal Kaamdhenu Gausewa Sansthan
+            </p>
             <p className="text-sm opacity-60 font-body leading-relaxed mb-5">
               {lang === "hi"
                 ? "2017 से घायल, बीमार और बेसहारा गौवंश की सेवा में समर्पित। 10+ शहरों में कार्यरत।"
@@ -71,20 +74,71 @@ const Footer = () => {
             </div>
           </div>
 
+          {/* Policies & Info */}
+          <div>
+            <h4 className="font-display text-lg font-bold mb-5 text-gold">
+              {lang === "hi" ? "नीतियाँ एवं जानकारी" : "Policies & Info"}
+            </h4>
+            <div className="space-y-2.5 font-body text-sm">
+              {[
+                { to: "/about", hi: "हमारे बारे में (About Us)", en: "About Us" },
+                { to: "/contact", hi: "संपर्क करें (Contact Us)", en: "Contact Us" },
+                { to: "/privacy-policy", hi: "गोपनीयता नीति (Privacy Policy)", en: "Privacy Policy" },
+                { to: "/terms-and-conditions", hi: "नियम एवं शर्तें (Terms & Conditions)", en: "Terms & Conditions" },
+                { to: "/refund-policy", hi: "रिफंड नीति (Refund Policy)", en: "Refund Policy" },
+                { to: "/cancellation-policy", hi: "रद्दीकरण नीति (Cancellation Policy)", en: "Cancellation Policy" },
+                { to: "/return-policy", hi: "रिटर्न नीति (Return Policy)", en: "Return Policy" },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="block opacity-60 hover:opacity-100 hover:text-gold transition-all hover:translate-x-1 duration-200"
+                >
+                  → {lang === "hi" ? item.hi : item.en}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Contact */}
           <div>
             <h4 className="font-display text-lg font-bold mb-5 text-gold">
               {t(translations.footer.contactUs, lang)}
             </h4>
             <div className="space-y-3 font-body text-sm">
-              {helplines.map((num) => (
-                <a key={num} href={`tel:${num}`} className="flex items-center gap-2 opacity-60 hover:opacity-100 hover:text-gold transition-all">
-                  <Phone className="h-3.5 w-3.5 text-primary" /> {num}
-                </a>
-              ))}
-              <div className="flex items-start gap-2 opacity-60 mt-4">
+              <a
+                href="tel:+919340503534"
+                className="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-gold transition-all font-semibold"
+              >
+                <Phone className="h-3.5 w-3.5 text-primary shrink-0" /> +91 9340503534
+              </a>
+              <a
+                href="mailto:gauravbharat10@gmail.com"
+                className="flex items-center gap-2 opacity-80 hover:opacity-100 hover:text-gold transition-all break-all"
+              >
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" /> gauravbharat10@gmail.com
+              </a>
+              <div className="flex items-start gap-2 opacity-75 pt-1">
                 <MapPin className="h-4 w-4 shrink-0 text-primary mt-0.5" />
-                <span>{t(translations.contact.location, lang)}</span>
+                <span className="leading-relaxed">
+                  134/3 Kalyanpur, Shahdol, Tehsil Sohagpur, District Shahdol, Madhya Pradesh, India - 484001
+                </span>
+              </div>
+              <div className="pt-2 border-t border-cream/10 space-y-2">
+                <span className="text-xs uppercase tracking-wider opacity-50 block">
+                  {lang === "hi" ? "24×7 रेस्क्यू हेल्पलाइन" : "24×7 Rescue Helplines"}
+                </span>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                  {helplines.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:${num}`}
+                      className="text-xs opacity-60 hover:opacity-100 hover:text-gold transition-all"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

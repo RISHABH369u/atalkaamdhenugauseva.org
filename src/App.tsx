@@ -18,6 +18,13 @@ import SuccessStories from "./pages/SuccessStories";
 import FAQ from "./pages/FAQ";
 import NotFound from "./pages/NotFound";
 import PaymentStatus from "./pages/PaymentStatus";
+import {
+  PrivacyPolicy,
+  TermsAndConditions,
+  RefundPolicy,
+  CancellationPolicy,
+  ReturnPolicy,
+} from "./pages/Policies";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +49,11 @@ const App = () => (
               <Route path="/volunteer" element={<Volunteer />} />
               <Route path="/stories" element={<SuccessStories />} />
               <Route path="/faq" element={<FAQ />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/cancellation-policy" element={<CancellationPolicy />} />
+              <Route path="/return-policy" element={<ReturnPolicy />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>

@@ -11,13 +11,13 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-//import { startIciciDonation } from "@/lib/iciciPayment";
-//abhi ke liye payment system hata ra hu
+import { startIciciDonation } from "@/lib/iciciPayment";
 import donateBg from "@/assets/cow32.jpg";
 import cowPortrait from "@/assets/cow-portrait.jpg";
 import upiQR from "@/assets/qr-code.png";
@@ -268,7 +268,7 @@ const Donate = () => {
                         required
                         value={donorEmail}
                         onChange={(e) => setDonorEmail(e.target.value)}
-                        placeholder="example@gmail.com"
+                        placeholder="yourname@gmail.com"
                         className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
@@ -287,6 +287,80 @@ const Donate = () => {
                         className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
+                  </div>
+
+                  {/* Checkout Compliance & Policy Consent Box */}
+                  <div className="bg-muted/80 border border-border rounded-2xl p-4 sm:p-5 text-xs sm:text-sm space-y-2.5 text-muted-foreground">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-foreground font-semibold">
+                      <span>
+                        {lang === "hi" ? "लाभार्थी (Beneficiary):" : "Beneficiary:"}{" "}
+                        <span className="text-primary">M/S. Atal Kaamdhenu Gausewa Sansthan</span>
+                      </span>
+                      <span className="text-xs bg-background border border-border px-2.5 py-1 rounded-full">
+                        Currency: INR (₹) • Instant digital receipt (no physical delivery)
+                      </span>
+                    </div>
+                    <p className="leading-relaxed text-xs">
+                      {lang === "hi" ? (
+                        <>
+                          Proceed to Pay पर क्लिक करके आप हमारी{" "}
+                          <Link to="/terms-and-conditions" className="text-primary font-semibold hover:underline">
+                            Terms &amp; Conditions
+                          </Link>
+                          ,{" "}
+                          <Link to="/privacy-policy" className="text-primary font-semibold hover:underline">
+                            Privacy Policy
+                          </Link>
+                          ,{" "}
+                          <Link to="/refund-policy" className="text-primary font-semibold hover:underline">
+                            Refund Policy
+                          </Link>
+                          ,{" "}
+                          <Link to="/cancellation-policy" className="text-primary font-semibold hover:underline">
+                            Cancellation Policy
+                          </Link>{" "}
+                          और{" "}
+                          <Link to="/return-policy" className="text-primary font-semibold hover:underline">
+                            Return Policy
+                          </Link>{" "}
+                          से सहमत होते हैं।
+                        </>
+                      ) : (
+                        <>
+                          By clicking Proceed to Pay, you agree to our{" "}
+                          <Link to="/terms-and-conditions" className="text-primary font-semibold hover:underline">
+                            Terms &amp; Conditions
+                          </Link>
+                          ,{" "}
+                          <Link to="/privacy-policy" className="text-primary font-semibold hover:underline">
+                            Privacy Policy
+                          </Link>
+                          ,{" "}
+                          <Link to="/refund-policy" className="text-primary font-semibold hover:underline">
+                            Refund Policy
+                          </Link>
+                          ,{" "}
+                          <Link to="/cancellation-policy" className="text-primary font-semibold hover:underline">
+                            Cancellation Policy
+                          </Link>
+                          , and{" "}
+                          <Link to="/return-policy" className="text-primary font-semibold hover:underline">
+                            Return Policy
+                          </Link>
+                          .
+                        </>
+                      )}
+                    </p>
+                    <p className="text-xs">
+                      {lang === "hi" ? "सहायता संपर्क:" : "Support:"}{" "}
+                      <a href="mailto:gauravbharat10@gmail.com" className="text-primary font-medium hover:underline">
+                        gauravbharat10@gmail.com
+                      </a>{" "}
+                      |{" "}
+                      <a href="tel:+919340503534" className="text-primary font-medium hover:underline">
+                        +91 9340503534
+                      </a>
+                    </p>
                   </div>
 
                   <Button

@@ -296,8 +296,8 @@ export const translations = {
   donate: {
     title: { hi: "दान करें", en: "Donate" },
     subtitle: {
-      hi: "क्योंकि संस्थान को कोई सरकारी मदद नहीं मिलती, संस्थान केवल जनता के सहयोग और आशीर्वाद से चल रहा है",
-      en: "The organization receives no government help and runs solely on public support and blessings",
+      hi: "आपकी मदद इन बेजुबानों की उम्मीद बन सकती है",
+      en: "Your help can become the hope for these voiceless lives",
     },
     bankTitle: { hi: "बैंक विवरण", en: "Bank Details" },
     upiTitle: { hi: "UPI से दान करें", en: "Donate via UPI" },

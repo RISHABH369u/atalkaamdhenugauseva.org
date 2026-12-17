@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Send, Clock, Mail } from "lucide-react";
+import { Phone, MapPin, Send, Clock, Mail, Building2, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { translations, t } from "@/i18n/translations";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -112,12 +112,59 @@ const Contact = () => {
                 <Card className="shadow-lg border-none">
                   <CardContent className="p-6 space-y-4">
                     <div className="flex items-start gap-3">
+                      <div className="bg-primary/10 p-2.5 rounded-xl">
+                        <Building2 className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-display font-bold mb-1">
+                          {lang === "hi" ? "पंजीकृत संस्था" : "Registered Entity"}
+                        </h4>
+                        <p className="font-body font-semibold text-foreground">
+                          M/S. Atal Kaamdhenu Gausewa Sansthan
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
                       <div className="bg-secondary/10 p-2.5 rounded-xl">
                         <MapPin className="h-5 w-5 text-secondary" />
                       </div>
                       <div>
                         <h4 className="font-display font-bold mb-1">{t(translations.contact.locationTitle, lang)}</h4>
-                        <p className="font-body text-muted-foreground">{t(translations.contact.location, lang)}</p>
+                        <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                          134/3 Kalyanpur, Shahdol, Tehsil Sohagpur, District Shahdol, Madhya Pradesh, India - 484001
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="bg-primary/10 p-2.5 rounded-xl">
+                        <Mail className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-display font-bold mb-1">
+                          {lang === "hi" ? "आधिकारिक ईमेल" : "Official Email"}
+                        </h4>
+                        <a
+                          href="mailto:gauravbharat10@gmail.com"
+                          className="font-body text-primary font-semibold hover:underline break-all"
+                        >
+                          gauravbharat10@gmail.com
+                        </a>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="bg-primary/10 p-2.5 rounded-xl">
+                        <Phone className="h-5 w-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-display font-bold mb-1">
+                          {lang === "hi" ? "आधिकारिक फ़ोन" : "Official Phone"}
+                        </h4>
+                        <a
+                          href="tel:+919340503534"
+                          className="font-body text-primary font-semibold hover:underline"
+                        >
+                          +91 9340503534
+                        </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
@@ -131,7 +178,7 @@ const Contact = () => {
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="bg-gold/10 p-2.5 rounded-xl">
-                        <Mail className="h-5 w-5 text-gold" />
+                        <MessageCircle className="h-5 w-5 text-gold" />
                       </div>
                       <div>
                         <h4 className="font-display font-bold mb-1">WhatsApp</h4>
